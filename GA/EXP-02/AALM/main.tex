@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern,tabularx,array,xcolor,geometry,fancyhdr,amsmath}
+\geometry{margin=2.3cm}
+\definecolor{azul}{HTML}{15324C}
+\definecolor{gris}{HTML}{64748B}
+\pagestyle{fancy}\fancyhf{}\lhead{\small ISR-401 | GA-EXP-02}\rhead{\small UTEQ}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\secx}[1]{\par\medskip{\large\bfseries\color{azul}#1}\par\smallskip}
+\newcommand{\ident}[3]{\begin{center}{\Large\bfseries\color{azul} Informe de coevaluación}\\[3pt] Universidad Técnica Estatal de Quevedo\end{center}\secx{S1. Identificación}\textbf{Evaluadora:} Córdova Carreño Mayra Lucila \quad \textbf{Equipo:} CES\\\textbf{Equipo evaluado:} #1 \quad \textbf{Actividad:} GA-SUM-02 (EXP-1)\\\textbf{Tema:} #2\\\textbf{Expositores:} #3\\\textbf{Fecha:} 1 de diciembre de 2026}
+\newcommand{\nota}[2]{\secx{S3. Nota sugerida}\[N=\frac{#1}{40}=\boxed{#2/10}\]}
+\begin{document}
+\ident{AALM}{TraceCloud: gestión y trazabilidad de requisitos de software}{Alvia, Llerena y Morán}
+\secx{S2. Registro de indicadores}\renewcommand{\arraystretch}{1.2}\small\begin{tabularx}{\textwidth}{@{}p{2.8cm}c X@{}}\hline\textbf{Dimensión} & \textbf{Nivel} & \textbf{Evidencia observable}\\\hline
+D1 (10\%) & 4 & Presentaron fundamentos, funciones, procedimiento y comparación. En la práctica registraron historias de usuario y requisitos funcionales de Fabro Arriendos y explicaron cómo relacionarlos.\\
+D2 (20\%) & 4 & Diapositiva 2: diferenciaron elicitación, gestión y trazabilidad, con referencias a IREB y SWEBOK.\\
+D3 (15\%) & 4 & Diapositiva 7: compararon TraceCloud y Jira por propósito, trazabilidad y alcance, con referencias [7] y [8].\\
+D4 (20\%) & 3 & Diapositivas 5 y 14: identificaron condiciones de adopción y límites, como la revisión humana y la compatibilidad ReqIF no confirmada; faltó concretar dos razones vinculadas al proyecto.\\
+D5 (25\%) & 4 & Explicaciones claras y organizadas de los tres expositores; duración estimada de 10--12 minutos, dentro de la tolerancia. Diseño visual uniforme. El docente no formuló preguntas técnicas; no se comprobó la legibilidad desde el fondo. Nivel sugerido según indicadores observables.\\
+D6 (10\%) & 4 & Diapositivas 15 y 16: ocho referencias bibliográficas; las capturas de la demostración están identificadas como evidencias del equipo.\\
+\hline\end{tabularx}\normalsize
+\nota{10(4)+20(4)+15(4)+20(3)+25(4)+10(4)}{9{,}50}
+\secx{S4. Retroalimentación constructiva}
+\textbf{Fortaleza:} La práctica mostró cómo relacionar historias de usuario y requisitos funcionales; la diapositiva 12 complementó la explicación con la cadena BR-1, FR-1 y TC-1/TC-2.
+
+\textbf{Mejora:} Incorporar dos razones específicas para elegir TraceCloud en Fabro Arriendos, vinculadas al control de cambios y a la trazabilidad del proyecto.
+\end{document}
