@@ -3,29 +3,102 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
 \usepackage{lmodern,tabularx,array,xcolor,geometry,fancyhdr,amsmath}
+
 \geometry{margin=2.3cm}
+
 \definecolor{azul}{HTML}{15324C}
 \definecolor{gris}{HTML}{64748B}
-\pagestyle{fancy}\fancyhf{}\lhead{\small ISR-401 | GA-EXP-02}\rhead{\small UTEQ}\cfoot{\thepage}
-\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\secx}[1]{\par\medskip{\large\bfseries\color{azul}#1}\par\smallskip}
-\newcommand{\ident}[3]{\begin{center}{\Large\bfseries\color{azul} Informe de coevaluación}\\[3pt] Universidad Técnica Estatal de Quevedo\end{center}\secx{S1. Identificación}\textbf{Evaluadora:} Córdova Carreño Mayra Lucila \quad \textbf{Equipo:} CES\\\textbf{Equipo evaluado:} #1 \quad \textbf{Actividad:} GA-SUM-02 (EXP-1)\\\textbf{Tema:} #2\\\textbf{Expositores:} #3\\\textbf{Fecha:} 1 de diciembre de 2026}
-\newcommand{\nota}[2]{\secx{S3. Nota sugerida}\[N=\frac{#1}{40}=\boxed{#2/10}\]}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small ISR-401 | GA-EXP-02}
+\rhead{\small UTEQ}
+\cfoot{\thepage}
+
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\secx}[1]{
+    \par\medskip
+    {\large\bfseries\color{azul}#1}
+    \par\smallskip
+}
+
+\newcommand{\ident}[3]{
+    \begin{center}
+        {\Large\bfseries\color{azul} Informe de coevaluación}\\[3pt]
+        Universidad Técnica Estatal de Quevedo
+    \end{center}
+    \secx{S1. Identificación}
+    \textbf{Evaluadora:} Córdova Carreño Mayra Lucila
+    \quad \textbf{Equipo:} CES\\
+    \textbf{Equipo evaluado:} #1
+    \quad \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+    \textbf{Tema:} #2\\
+    \textbf{Expositor:} #3\\
+    \textbf{Fecha:} 1 de diciembre de 2026
+}
+
+\newcommand{\nota}[2]{
+    \secx{S3. Nota sugerida}
+    \[
+        N=\frac{#1}{40}
+        =\boxed{#2/10}
+    \]
+}
+
 \begin{document}
-\ident{BCCH}{IA generativa como apoyo a la elicitación}{Contreras}
-\secx{S2. Registro de indicadores}\renewcommand{\arraystretch}{1.2}\small\begin{tabularx}{\textwidth}{@{}p{2.8cm}c X@{}}\hline\textbf{Dimensión} & \textbf{Nivel} & \textbf{Evidencia observable}\\\hline
-D1 (10\%) & 3 & Explicó elicitación, IA generativa, riesgos y revisión humana. Realizó una práctica con una nueva conversación en Gemini, sin reproducir completamente la prueba original.\\
-D2 (20\%) & 3 & Explicó elicitación, modelos de lenguaje, requisitos candidatos y revisión humana. No se comprobó respaldo normativo.\\
-D3 (15\%) & 1 & Describió tres actividades de apoyo: preparar preguntas, examinar información y proponer requisitos candidatos. No se observó una comparación con tres criterios explícitos.\\
-D4 (20\%) & 3 & En PrintFlow identificó errores en preguntas y requisitos generados por IA y recomendó validarlos antes de incorporarlos al proyecto.\\
-D5 (25\%) & 2 & Explicó el contenido y realizó una práctica individual con Gemini. Duración estimada de 8--10 minutos; no se puede confirmar que estuviera dentro de la tolerancia. No hubo preguntas técnicas ni se comprobó legibilidad desde el fondo.\\
-D6 (10\%) & 0 & No presentó referencias bibliográficas durante la exposición, según la observación registrada.\\
-\hline\end{tabularx}\normalsize
-\nota{10(3)+20(3)+15(1)+20(3)+25(2)+10(0)}{5{,}375\approx5{,}38}
+
+\ident{BCCH}
+{IA generativa como apoyo a la elicitación}
+{Contreras}
+
+\secx{S2. Registro de indicadores}
+
+\renewcommand{\arraystretch}{1.2}
+\small
+
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}c X@{}}
+\hline
+\textbf{Dimensión} & \textbf{Nivel} & \textbf{Evidencia observable}\\
+\hline
+
+D1. Cumplimiento de la guía (10\%) & 3 &
+Explicó los fundamentos de la elicitación, el uso de IA generativa, sus riesgos y la necesidad de revisión humana. Realizó una demostración mediante una nueva conversación en Gemini, sin reproducir completamente la prueba original.\\
+
+D2. Fundamentación conceptual (20\%) & 3 &
+Explicó los conceptos de elicitación, modelos de lenguaje, requisitos candidatos y revisión humana. Durante la exposición no se comprobó una fundamentación explícita en IEEE 29148, SWEBOK o IREB.\\
+
+D3. Desarrollo técnico (15\%) & 1 &
+Describió tres actividades de apoyo mediante IA generativa: preparar preguntas, examinar información y proponer requisitos candidatos. No se observó una comparación entre dos o más herramientas o técnicas mediante tres criterios explícitos.\\
+
+D4. Análisis y recomendación (20\%) & 2 &
+En el contexto de PrintFlow, identificó errores en las preguntas y requisitos candidatos generados por IA y recomendó validarlos antes de incorporarlos al proyecto. Reconoció las limitaciones de la herramienta, pero no presentó dos razones explícitas que justificaran su recomendación en el contexto del proyecto.\\
+
+D5. Comunicación oral y visual (25\%) & 2 &
+Explicó el contenido y realizó individualmente una demostración con Gemini. La duración estimada fue de 8--10 minutos, frente a los 12 minutos asignados, por lo que no se pudo confirmar el cumplimiento de la tolerancia establecida. El docente no formuló preguntas técnicas y no se comprobó la legibilidad desde el fondo del aula.\\
+
+D6. Fuentes y créditos (10\%) & 0 &
+Durante la exposición no se observaron referencias bibliográficas ni fuentes visibles que respaldaran el contenido presentado, según las observaciones registradas.\\
+
+\hline
+\end{tabularx}
+
+\normalsize
+
+\nota{10(3)+20(3)+15(1)+20(2)+25(2)+10(0)}
+{4{,}88}
+
 \secx{S4. Retroalimentación constructiva}
-\textbf{Fortaleza:} Identificó errores en los requisitos candidatos y preguntas generados por Gemini para PrintFlow, destacando la necesidad de revisión humana.
 
-\textbf{Mejora:} Comparar dos herramientas de IA con la misma información de PrintFlow y tres criterios explícitos: precisión, identificación de ambigüedades y necesidad de correcciones humanas.
+\textbf{Fortaleza:}
+La demostración con Gemini permitió identificar errores en las preguntas y requisitos candidatos generados para PrintFlow, destacando la importancia de la revisión humana antes de incorporar los resultados al proyecto.
 
-{\small\color{gris} Alcance: evaluación basada en observaciones directas; no se dispuso del archivo de diapositivas.}
+\textbf{Mejora:}
+Comparar al menos dos herramientas de IA generativa utilizando la misma información de PrintFlow y tres criterios explícitos: precisión de los resultados, identificación de ambigüedades y necesidad de correcciones humanas. Incorporar fuentes que respalden la comparación.
+
+{\small\color{gris}
+Alcance: evaluación basada en observaciones directas; no se dispuso del archivo de diapositivas.}
+
 \end{document}
