@@ -3,27 +3,99 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
 \usepackage{lmodern,tabularx,array,xcolor,geometry,fancyhdr,amsmath}
+
 \geometry{margin=2.3cm}
+
 \definecolor{azul}{HTML}{15324C}
 \definecolor{gris}{HTML}{64748B}
-\pagestyle{fancy}\fancyhf{}\lhead{\small ISR-401 | GA-EXP-02}\rhead{\small UTEQ}\cfoot{\thepage}
-\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\secx}[1]{\par\medskip{\large\bfseries\color{azul}#1}\par\smallskip}
-\newcommand{\ident}[3]{\begin{center}{\Large\bfseries\color{azul} Informe de coevaluación}\\[3pt] Universidad Técnica Estatal de Quevedo\end{center}\secx{S1. Identificación}\textbf{Evaluadora:} Córdova Carreño Mayra Lucila \quad \textbf{Equipo:} CES\\\textbf{Equipo evaluado:} #1 \quad \textbf{Actividad:} GA-SUM-02 (EXP-1)\\\textbf{Tema:} #2\\\textbf{Expositores:} #3\\\textbf{Fecha:} 1 de diciembre de 2026}
-\newcommand{\nota}[2]{\secx{S3. Nota sugerida}\[N=\frac{#1}{40}=\boxed{#2/10}\]}
-\begin{document}
-\ident{FNR}{Técnicas de elicitación y herramientas automatizadas de apoyo a la Ingeniería de Requerimientos: demostración con StrictDoc sobre Pauly Creative's Craft}{Rivera Rodríguez Joseph Jeremy}
-\secx{S2. Registro de indicadores}\renewcommand{\arraystretch}{1.2}\small\begin{tabularx}{\textwidth}{@{}p{2.8cm}c X@{}}\hline\textbf{Dimensión} & \textbf{Nivel} & \textbf{Evidencia observable}\\\hline
-D1 (10\%) & 3 & Presentó técnicas, comparación, recomendación y resultados exportados de StrictDoc (diapositiva 13), sin ejecutar la demostración en vivo.\\
-D2 (20\%) & 4 & Diapositivas 3 y 5--7: elicitación, entrevista semiestructurada, observación no participante, conocimiento tácito y triangulación, con respaldo de IREB.\\
-D3 (15\%) & 4 & Diapositiva 8: comparó Jira, Enterprise Architect y StrictDoc por siete criterios, entre ellos formato, trazabilidad y versionado, con referencias [6], [4] y [7].\\
-D4 (20\%) & 4 & Diapositiva 10: justificó StrictDoc por el tamaño del proyecto, uso de Git y GitHub, costo y trazabilidad; identificó tres riesgos con mitigaciones.\\
-D5 (25\%) & 2 & Duración estimada de 9--11 minutos; cumplimiento temporal no concluyente. En las diapositivas 11 y 12 se observan recortes de código y comandos. No hubo preguntas técnicas.\\
-D6 (10\%) & 3 & Diapositivas 16 y 17: ocho referencias, incluyendo documentación oficial de StrictDoc; algunas carecen de URL o DOI. La diapositiva 13 identifica resultados y repositorio.\\
-\hline\end{tabularx}\normalsize
-\nota{10(3)+20(4)+15(4)+20(4)+25(2)+10(3)}{8{,}25}
-\secx{S4. Retroalimentación constructiva}
-\textbf{Fortaleza:} La recomendación de StrictDoc se vinculó a las características del PFC y a riesgos concretos. Las diapositivas 11--13 documentaron la cadena N-01, RF-01 y CP-01.
 
-\textbf{Mejora:} Redistribuir el código y los comandos de las diapositivas 11 y 12 en diapositivas adicionales para que todos los enunciados y comandos sean visibles sin recortes ni superposiciones.
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small ISR-401 | GA-EXP-02}
+\rhead{\small UTEQ}
+\cfoot{\thepage}
+
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\secx}[1]{
+    \par\medskip
+    {\large\bfseries\color{azul}#1}
+    \par\smallskip
+}
+
+\newcommand{\ident}[3]{
+    \begin{center}
+        {\Large\bfseries\color{azul} Informe de coevaluación}\\[3pt]
+        Universidad Técnica Estatal de Quevedo
+    \end{center}
+    \secx{S1. Identificación}
+    \textbf{Evaluadora:} Córdova Carreño Mayra Lucila
+    \quad \textbf{Equipo:} CES\\
+    \textbf{Equipo evaluado:} #1
+    \quad \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+    \textbf{Tema:} #2\\
+    \textbf{Expositor:} #3\\
+    \textbf{Fecha:} 1 de diciembre de 2026
+}
+
+\newcommand{\nota}[2]{
+    \secx{S3. Nota sugerida}
+    \[
+        N=\frac{#1}{40}
+        =\boxed{#2/10}
+    \]
+}
+
+\begin{document}
+
+\ident{FNR}
+{Técnicas de elicitación y herramientas automatizadas de apoyo a la Ingeniería de Requerimientos: demostración con StrictDoc sobre el PFC Pauly Creative's Craft}
+{Rivera Rodríguez Joseph Jeremy}
+
+\secx{S2. Registro de indicadores}
+
+\renewcommand{\arraystretch}{1.2}
+\small
+
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}c X@{}}
+\hline
+\textbf{Dimensión} & \textbf{Nivel} & \textbf{Evidencia observable}\\
+\hline
+
+D1. Cumplimiento de la guía (10\%) & 3 &
+Presentó técnicas de elicitación, una comparación de herramientas, una recomendación contextualizada y los resultados exportados de StrictDoc en la diapositiva 13. Mostró los resultados de la demostración, pero no realizó su ejecución en vivo.\\
+
+D2. Fundamentación conceptual (20\%) & 4 &
+En las diapositivas 3 y 5--7 explicó los conceptos de elicitación, entrevista semiestructurada, observación no participante, conocimiento tácito y triangulación, con respaldo de IREB.\\
+
+D3. Desarrollo técnico (15\%) & 4 &
+En la diapositiva 8 comparó Jira, Enterprise Architect y StrictDoc mediante siete criterios explícitos, entre ellos formato, trazabilidad y versionado. La comparación incluyó las referencias [6], [4] y [7].\\
+
+D4. Análisis y recomendación (20\%) & 4 &
+En la diapositiva 10 justificó la elección de StrictDoc considerando el tamaño del proyecto, el uso de Git y GitHub, el costo y las necesidades de trazabilidad. Identificó tres riesgos asociados a su utilización y presentó medidas de mitigación.\\
+
+D5. Comunicación oral y visual (25\%) & 2 &
+La duración estimada fue de 9--11 minutos, frente a los 12 minutos asignados, por lo que no se pudo confirmar el cumplimiento de la tolerancia establecida. En las diapositivas 11 y 12 se observaron recortes de código y comandos. El docente no formuló preguntas técnicas y no se comprobó la legibilidad desde el fondo del aula.\\
+
+D6. Fuentes y créditos (10\%) & 3 &
+Las diapositivas 16 y 17 presentaron ocho referencias bibliográficas, incluida la documentación oficial de StrictDoc. Algunas referencias no incluyen URL o DOI. La diapositiva 13 identifica los resultados obtenidos y el repositorio del proyecto. No se pudo confirmar que todas las fuentes cumplieran los elementos de identificación exigidos.\\
+
+\hline
+\end{tabularx}
+
+\normalsize
+
+\nota{10(3)+20(4)+15(4)+20(4)+25(2)+10(3)}
+{8{,}25}
+
+\secx{S4. Retroalimentación constructiva}
+
+\textbf{Fortaleza:}
+La recomendación de StrictDoc se vinculó con las características del PFC y los riesgos asociados a su implementación. Las diapositivas 11--13 documentaron la cadena de trazabilidad entre la necesidad N-01, el requisito funcional RF-01 y el caso de prueba CP-01.
+
+\textbf{Mejora:}
+Redistribuir el código y los comandos de las diapositivas 11 y 12 en diapositivas adicionales, de manera que todos los enunciados y comandos puedan visualizarse completamente, sin recortes ni superposiciones.
+
 \end{document}
