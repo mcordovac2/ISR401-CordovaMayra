@@ -87,11 +87,86 @@ Cada informe contiene las siguientes secciones:
   exposición, debido a que no se dispone de sus
   diapositivas.
 
-## 7. Compilación
+## 7. Instrucciones de compilación
 
-Los informes fueron elaborados en LaTeX y se
-encuentran disponibles en formato PDF junto con
-sus respectivos archivos fuente.
+Los informes fueron desarrollados en LaTeX y pueden
+compilarse de manera independiente mediante pdfLaTeX.
 
-Cada informe puede compilarse de manera
-independiente mediante pdfLaTeX.
+### 7.1. Requisitos previos
+
+Para realizar la compilación local se requiere:
+
+- Una distribución de LaTeX, como MiKTeX o TeX Live.
+- Un editor de texto o editor especializado en LaTeX.
+- Los paquetes de LaTeX declarados en cada archivo `main.tex`.
+
+### 7.2. Compilación mediante Overleaf
+
+1. Acceder a https://www.overleaf.com/.
+2. Crear un nuevo proyecto en blanco.
+3. Cargar el archivo `main.tex` del equipo correspondiente.
+4. Seleccionar pdfLaTeX como compilador.
+5. Presionar el botón **Recompile**.
+6. Descargar el documento PDF generado.
+
+Este procedimiento debe realizarse de manera independiente
+para cada uno de los tres informes.
+
+### 7.3. Compilación local mediante terminal
+
+Clonar el repositorio mediante el siguiente comando:
+
+```bash
+git clone https://github.com/mcordovac2/ISR401-CordovaMayra.git
+```
+
+Acceder al directorio de la actividad:
+
+```bash
+cd ISR401-CordovaMayra/GA/EXP-02
+```
+
+#### Informe AALM
+
+```bash
+cd AALM
+pdflatex main.tex
+pdflatex main.tex
+cd ..
+```
+
+#### Informe BCCH
+
+```bash
+cd BCCH
+pdflatex main.tex
+pdflatex main.tex
+cd ..
+```
+
+#### Informe FNR
+
+```bash
+cd FNR
+pdflatex main.tex
+pdflatex main.tex
+cd ..
+```
+
+La segunda compilación permite actualizar las referencias
+internas y la numeración del documento, cuando corresponda.
+
+### 7.4. Resultado de la compilación
+
+Al finalizar el proceso, se genera un archivo `main.pdf`
+dentro de la carpeta correspondiente a cada equipo.
+
+Los documentos compilados también se encuentran disponibles
+directamente en el repositorio:
+
+- [Informe AALM](AALM/main.pdf)
+- [Informe BCCH](BCCH/main.pdf)
+- [Informe FNR](FNR/main.pdf)
+
+No es necesario compilar los archivos fuente para consultar
+los informes en formato PDF.
