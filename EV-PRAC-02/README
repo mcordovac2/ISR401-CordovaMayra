@@ -31,11 +31,11 @@ La parte práctica comprende:
 
 Se requiere una distribución LaTeX, como TeX Live o MiKTeX.
 
-Desde la carpeta EV-PRAC-02, ejecutar:
+Desde la carpeta `EV-PRAC-02`, ejecutar:
 
 ```bash
 pdflatex main.tex
 pdflatex main.tex
 ```
 
-También se puede cargar el archivo main.tex en Overleaf y compilarlo utilizando pdfLaTeX.
+También se puede cargar el archivo `main.tex` en Overleaf y compilarlo utilizando pdfLaTeX.
