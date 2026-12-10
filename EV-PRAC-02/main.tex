@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[OT1]{fontenc}
+\usepackage[spanish,provide=*]{babel}
+\usepackage{geometry,tabularx,array,xcolor,colortbl,fancyhdr,amsmath,enumitem}
+\geometry{margin=2cm,headheight=15pt}
+\definecolor{azul}{HTML}{15324C}
+\definecolor{gris}{HTML}{EDF1F4}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UTEQ $\cdot$ Ingeniería de Requerimientos (ISR-401)}
+\rhead{\small EV-PRAC-02 $\cdot$ Parte P}
+\cfoot{\small Página \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\tarea}[1]{\par\vspace{9pt}{\large\bfseries\color{azul}#1}\par\smallskip}
+\begin{document}
+\begin{center}
+{\small Facultad de Ciencias de la Computación $\cdot$ Carrera de Software}\\[5pt]
+{\LARGE\bfseries\color{azul} EV-PRAC-02 -- SUM}\\[3pt]
+{\small Evaluación parcial de las unidades I y II $\cdot$ Parte P}
+\end{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\textbf{Fecha:}&09 12 2026\\
+\textbf{Nombre:}&Córdova Carreño Mayra Lucila\\
+\textbf{Curso:}&4to Software ``A''\\
+\textbf{Materia:}&Ingeniería de Requerimientos
+\end{tabularx}
+\tarea{T1. Clasificación:}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\rowcolor{gris}\textbf{ID}&\textbf{Tipo y justificación}\\\hline
+R01&Funcional: registra las entregas de leche.\\
+R02&Dominio: cumple la normativa sanitaria sobre acidez.\\
+R03&No funcional (eficiencia de desempeño): exige rapidez en el registro.\\
+R04&Restricción de integración: exige utilizar el servicio web contable existente.\\
+R05&No funcional (capacidad de interacción): facilita el aprendizaje del recolector.\\
+R06&No funcional (seguridad): protege los datos personales y bancarios.\\
+R07&No funcional (fiabilidad): permite trabajar sin conexión.\\
+R08&Restricción: exige tecnología web y el servidor existente.\\
+R09&Proceso: establece plazo y presupuesto.\\
+R10&No requisito: describe la situación actual.\\
+R11&Funcional: calcula los pagos quincenales.\\
+R12&Funcional: genera alertas por disminución de entregas.\\
+R13&Funcional: permite consultar entregas y pagos desde el móvil.\\\hline
+\end{tabularx}
+\tarea{T2. MoSCoW:}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\rowcolor{gris}\textbf{ID}&\textbf{Prioridad}&\textbf{Justificación}\\\hline
+R01&Must&Es la función principal.\\
+R02&Must&Cumple la norma sanitaria.\\
+R03&Should&Agiliza las 150 entregas por ruta.\\
+R05&Could&Facilita el aprendizaje.\\
+R06&Must&Cumple la ley de protección de datos.\\
+R07&Must&Las rutas casi no tienen señal.\\
+R11&Must&Garantiza los pagos quincenales.\\
+R12&Should&Ayuda a detectar bajas de producción.\\
+R13&Won't&Supera el presupuesto y plazo.\\\hline
+\end{tabularx}\par
+\medskip
+\begin{minipage}[t]{.52\textwidth}
+\textbf{ID \quad No priorizados:}\\
+R04: Integración obligatoria.\\
+R08: Restricción tecnológica.\\
+R09: Plazo y presupuesto.\\
+R10: No es un requisito.
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\textwidth}
+Capacidad: $5/9\times100=55{,}56\%$\\
+Cumple el máximo del 60\%.
+\end{minipage}
+\newpage
+\tarea{T3. Votación ponderada:}
+$P=0{,}4G+0{,}3R+0{,}2Q+0{,}1S$
+
+\begin{tabular}{@{}ll@{}}
+R01 &= $2+1{,}5+0{,}8+0{,}3=4{,}6$\\
+R02 &= $1{,}2+0{,}6+1+0{,}3=3{,}1$\\
+R03 &= $1{,}2+1{,}5+0{,}4+0{,}4=3{,}5$\\
+R05 &= $0{,}8+1{,}2+0{,}4+0{,}3=2{,}7$\\
+R06 &= $1{,}6+0{,}6+1+0{,}4=3{,}6$\\
+R07 &= $1{,}6+1{,}5+0{,}6+0{,}1=3{,}8$\\
+R11 &= $2+0{,}9+0{,}6+0{,}2=3{,}7$\\
+R12 &= $1{,}2+1{,}2+0{,}8+0{,}2=3{,}4$\\
+R13 &= $2+0{,}3+0{,}2+0{,}1=2{,}6$
+\end{tabular}
+
+\textbf{Orden de mayor a menor:}
+
+R01 $>$ R07 $>$ R11 $>$ R06 $>$ R03 $>$ R12 $>$ R02 $>$ R05 $>$ R13
+
+\textbf{Diferencias:}
+\begin{enumerate}[leftmargin=*,nosep]
+\item R02 tiene menor puntuación que R03, pero es Must por la normativa sanitaria.
+\item R12 supera a R02 en puntuación, pero es Should porque las alertas no son obligatorias.
+\end{enumerate}
+\tarea{T4. Conflictos y negociación:}
+\textbf{Conflicto 1: R13, R08 y R09.}
+
+El gerente quiere una aplicación móvil nativa, pero el encargado de sistemas solo puede mantener aplicaciones web por el presupuesto y plazo.
+
+Tipo: conflicto estructural.
+
+Solución win-win: desarrollar una web adaptable al celular. El gerente renuncia a la aplicación nativa, pero obtiene las consultas móviles. Sistemas incorpora las consultas sin cambiar la tecnología.
+
+MoSCoW: R13 permanece Won't y la consulta web se incorpora como Could.
+
+\medskip
+\textbf{Conflicto 2: R02 y R03.}
+
+El recolector quiere registrar rápidamente las entregas, pero el técnico exige medir la acidez por la norma sanitaria.
+
+Tipo: conflicto de intereses.
+
+Solución win-win: simplificar el formulario y automatizar el registro de rechazos. El recolector acepta medir la acidez y gana rapidez. El técnico acepta simplificar el registro sin eliminar el control sanitario.
+
+MoSCoW: R02 permanece Must y R03 permanece Should.
+\end{document}
