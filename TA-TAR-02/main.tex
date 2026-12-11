@@ -705,6 +705,61 @@ De calidad & 8 & 40\,\% \\ \hline
 % ==========================================
 % 6. PRIORIZACIÓN MOSCOW
 % ==========================================
+\section{Priorización mediante MoSCoW}
+
+\subsection{Estimación de esfuerzo}
+
+Para estimar el esfuerzo de implementación de los
+requisitos se utilizó una escala relativa de cinco
+valores. La estimación considera la complejidad
+de las operaciones, las validaciones, el manejo
+de datos y las pruebas necesarias.
+
+\begin{table}[H]
+\centering
+\caption{Escala de estimación de esfuerzo.}
+\label{tab:escala-esfuerzo}
+
+\begin{tabularx}{\textwidth}{
+|>{\centering\arraybackslash}p{2cm}
+|p{3cm}|X|}
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Puntos}} &
+\textcolor{white}{\textbf{Complejidad}} &
+\textcolor{white}{\textbf{Descripción}} \\ \hline
+
+\rowcolor{grisclaro}
+1 & Muy baja &
+Operaciones simples con pocas validaciones. \\ \hline
+
+2 & Baja &
+Operaciones con lógica y validaciones básicas.
+\\ \hline
+
+\rowcolor{grisclaro}
+3 & Media &
+Operaciones que requieren interfaces,
+almacenamiento y validaciones. \\ \hline
+
+5 & Alta &
+Operaciones con reglas de negocio,
+integración de componentes o pruebas específicas.
+\\ \hline
+
+\rowcolor{grisclaro}
+8 & Muy alta &
+Operaciones con mayores exigencias técnicas
+y de infraestructura. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+Los valores representan puntos de esfuerzo relativo
+y no equivalen a horas de desarrollo. La estimación
+es preliminar, debido a que todavía no se dispone
+de un diseño técnico definitivo del sistema.
 
 % ==========================================
 % 7. MODELO KANO
