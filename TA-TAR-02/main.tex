@@ -489,6 +489,218 @@ indican una asociación inversa.
 % ==========================================
 % 5. CATÁLOGO DE REQUISITOS
 % ==========================================
+\section{Catálogo de requisitos}
+
+Se establecieron veinte requisitos candidatos para
+el Sistema de Gestión de Matrículas y Calificaciones:
+doce funcionales y ocho de calidad. Su formulación
+considera el alcance propuesto y los criterios de
+ISO/IEC/IEEE 29148:2018 \cite{iso29148}.
+
+Los requisitos y sus valores cuantitativos son
+preliminares y están sujetos a validación con las
+partes interesadas.
+
+\subsection{Requisitos funcionales}
+
+{\small
+\begin{longtable}{
+|>{\centering\arraybackslash}p{1.4cm}
+|p{3.2cm}
+|p{\dimexpr\textwidth-4.6cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+
+\caption{Catálogo de requisitos funcionales.}
+\label{tab:requisitos-funcionales}\\
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Nombre}} &
+\textcolor{white}{\textbf{Descripción}} \\ \hline
+\endfirsthead
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Nombre}} &
+\textcolor{white}{\textbf{Descripción}} \\ \hline
+\endhead
+
+\rowcolor{grisclaro}
+RF-01 & Autenticación &
+El sistema deberá autenticar a los usuarios mediante
+sus credenciales de acceso. \\ \hline
+
+RF-02 & Roles y permisos &
+El sistema deberá permitir al administrador asignar
+roles y permisos a los usuarios. \\ \hline
+
+\rowcolor{grisclaro}
+RF-03 & Registro de estudiantes &
+El sistema deberá permitir a secretaría registrar
+estudiantes mediante un identificador único.
+\\ \hline
+
+RF-04 & Actualización de datos &
+El sistema deberá permitir a secretaría actualizar
+los datos personales y académicos de los estudiantes.
+\\ \hline
+
+\rowcolor{grisclaro}
+RF-05 & Períodos académicos &
+El sistema deberá permitir al administrador configurar
+períodos académicos con sus fechas de inicio y
+finalización. \\ \hline
+
+RF-06 & Organización académica &
+El sistema deberá permitir a secretaría configurar
+cursos y paralelos asociados a las jornadas
+matutina y vespertina. \\ \hline
+
+\rowcolor{grisclaro}
+RF-07 & Registro de matrículas &
+El sistema deberá permitir a secretaría matricular
+estudiantes en un curso y paralelo del período
+académico correspondiente. \\ \hline
+
+RF-08 & Comprobante de matrícula &
+El sistema deberá generar un comprobante de
+matrícula en formato PDF para cada matrícula
+registrada. \\ \hline
+
+\rowcolor{grisclaro}
+RF-09 & Asignación de materias &
+El sistema deberá permitir al administrador asignar
+materias y paralelos a los docentes. \\ \hline
+
+RF-10 & Registro de calificaciones &
+El sistema deberá permitir a los docentes registrar
+las calificaciones de los estudiantes en las
+materias asignadas. \\ \hline
+
+\rowcolor{grisclaro}
+RF-11 & Corrección de calificaciones &
+El sistema deberá permitir la modificación de
+calificaciones únicamente a usuarios autorizados
+para dicha operación. \\ \hline
+
+RF-12 & Consulta de calificaciones &
+El sistema deberá permitir a los estudiantes y
+representantes consultar las calificaciones a las
+que tengan acceso autorizado. \\ \hline
+
+\end{longtable}
+}
+
+\subsection{Requisitos de calidad}
+
+Los requisitos de calidad se expresan mediante
+condiciones cuantificables que permiten comprobar
+su cumplimiento. Para su clasificación se considera
+el modelo de calidad de producto establecido en
+ISO/IEC 25010:2023 \cite{iso25010}.
+
+{\small
+\begin{longtable}{
+|>{\centering\arraybackslash}p{1.4cm}
+|p{3.2cm}
+|p{\dimexpr\textwidth-4.6cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+
+\caption{Catálogo de requisitos de calidad.}
+\label{tab:requisitos-calidad}\\
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Atributo}} &
+\textcolor{white}{\textbf{Descripción}} \\ \hline
+\endfirsthead
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Atributo}} &
+\textcolor{white}{\textbf{Descripción}} \\ \hline
+\endhead
+
+\rowcolor{grisclaro}
+RC-01 & Rendimiento &
+El sistema deberá responder a las consultas de
+matrículas y calificaciones en un máximo de
+3 segundos bajo una carga de 100 usuarios
+concurrentes. \\ \hline
+
+RC-02 & Capacidad &
+El sistema deberá admitir al menos 100 sesiones
+de usuarios concurrentes sin pérdida de información
+ni errores de procesamiento. \\ \hline
+
+\rowcolor{grisclaro}
+RC-03 & Disponibilidad &
+El sistema deberá mantener una disponibilidad
+mensual mínima del 99,5\,\%. \\ \hline
+
+RC-04 & Seguridad &
+El sistema deberá bloquear el acceso a una cuenta
+durante 15 minutos después de 5 intentos
+consecutivos de autenticación fallidos. \\ \hline
+
+\rowcolor{grisclaro}
+RC-05 & Recuperabilidad &
+El sistema deberá realizar una copia de seguridad
+de la información académica y estudiantil al
+menos cada 24 horas. \\ \hline
+
+RC-06 & Recuperabilidad &
+El sistema deberá permitir la restauración del
+servicio en un máximo de 2 horas después de una
+interrupción recuperable mediante respaldo.
+\\ \hline
+
+\rowcolor{grisclaro}
+RC-07 & Usabilidad &
+Al menos el 90\,\% de los participantes de una
+prueba de usabilidad deberá completar las tareas
+correspondientes a su rol sin asistencia.
+\\ \hline
+
+RC-08 & Responsabilidad &
+El sistema deberá registrar el 100\,\% de las
+modificaciones de calificaciones, incluyendo
+usuario responsable, fecha, hora, valor anterior
+y valor actualizado. \\ \hline
+
+\end{longtable}
+}
+
+\subsection{Distribución de requisitos}
+
+\begin{table}[H]
+\centering
+\caption{Distribución del catálogo de requisitos.}
+\label{tab:distribucion-requisitos}
+
+\begin{tabularx}{\textwidth}{
+|X|>{\centering\arraybackslash}p{3cm}
+|>{\centering\arraybackslash}p{3cm}|}
+
+\hline
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Tipo}} &
+\textcolor{white}{\textbf{Cantidad}} &
+\textcolor{white}{\textbf{Porcentaje}} \\ \hline
+
+\rowcolor{grisclaro}
+Funcionales & 12 & 60\,\% \\ \hline
+
+De calidad & 8 & 40\,\% \\ \hline
+
+\rowcolor{grisclaro}
+\textbf{Total} & \textbf{20} &
+\textbf{100\,\%} \\ \hline
+
+\end{tabularx}
+\end{table}
 
 % ==========================================
 % 6. PRIORIZACIÓN MOSCOW
