@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==========================================
+% PAQUETES
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{hyperref}
+
+% ==========================================
+% CONFIGURACIÓN DE PÁGINA
+% ==========================================
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\arraystretch}{1.3}
+
+% ==========================================
+% PALETA DE COLORES
+% ==========================================
+\definecolor{petroleo}{HTML}{164E63}
+\definecolor{terracota}{HTML}{B65D42}
+\definecolor{grisclaro}{HTML}{F2F5F6}
+\definecolor{grisoscuro}{HTML}{475569}
+
+% ==========================================
+% FORMATO DE TÍTULOS
+% ==========================================
+\titleformat{\section}
+{\large\bfseries\color{petroleo}}
+{\thesection.}{0.5em}{}
+
+\titleformat{\subsection}
+{\normalsize\bfseries\color{terracota}}
+{\thesubsection.}{0.5em}{}
+
+% ==========================================
+% ENCABEZADO Y PIE DE PÁGINA
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small ISR-401 | TA-TAR-02}
+\fancyhead[R]{\small UTEQ}
+\fancyfoot[L]{\small Córdova Carreño Mayra Lucila}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% ==========================================
+% HIPERVÍNCULOS
+% ==========================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=petroleo,
+    citecolor=terracota,
+    urlcolor=petroleo
+}
+
+% ==========================================
+% INICIO DEL DOCUMENTO
+% ==========================================
+\begin{document}
+
+% ==========================================
+% PORTADA
+% ==========================================
+\begin{titlepage}
+
+\centering
+
+{\Large\bfseries
+UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}
+
+\vspace{0.4cm}
+
+{\large Facultad de Ciencias de la Computación}
+
+\vspace{0.2cm}
+
+{\large Carrera de Ingeniería de Software}
+
+\vspace{0.8cm}
+
+{\color{petroleo}\rule{\textwidth}{1.5pt}}
+
+\vspace{0.8cm}
+
+{\LARGE\bfseries\color{petroleo}
+TA-TAR-02 --- SUM}
+
+\vspace{0.5cm}
+
+{\Large\bfseries
+Priorización de requisitos con MoSCoW,
+Kano y votación ponderada}
+
+\vspace{0.7cm}
+
+{\large\color{terracota}
+Sistema de Gestión de Matrículas y Calificaciones}
+
+\vspace{0.2cm}
+
+{\large Unidad Educativa ``San Carlos''}
+
+\vspace{1cm}
+
+\arrayrulecolor{petroleo}
+
+\begin{tabularx}{\textwidth}{
+|>{\bfseries\raggedright\arraybackslash}p{4cm}
+|>{\raggedright\arraybackslash}X|}
+\hline
+
+\rowcolor{petroleo}
+\textcolor{white}{Dato} &
+\textcolor{white}{\textbf{Información}} \\ \hline
+
+\rowcolor{grisclaro}
+Estudiante &
+Córdova Carreño Mayra Lucila \\ \hline
+
+Asignatura &
+Ingeniería de Requerimientos (ISR-401) \\ \hline
+
+\rowcolor{grisclaro}
+Docente &
+Dr. Gleiston Guerrero \\ \hline
+
+Curso &
+4to Software ``A'' \\ \hline
+
+\rowcolor{grisclaro}
+Modalidad &
+Individual --- Sumativa \\ \hline
+
+Dominio &
+05 --- Unidad educativa: matrícula y calificaciones
+\\ \hline
+
+\rowcolor{grisclaro}
+Unidad &
+Unidad 2 \\ \hline
+
+Fecha límite de commits &
+16 de diciembre de 2026 \\ \hline
+
+\end{tabularx}
+
+\vfill
+
+{\color{petroleo}\rule{\textwidth}{1.5pt}}
+
+\vspace{0.4cm}
+
+{\large Quevedo --- Ecuador}
+
+\vspace{0.2cm}
+
+{\large 2026}
+
+\end{titlepage}
+
+\setcounter{page}{1}
+
+% ==========================================
+% 1. INTRODUCCIÓN
+% ==========================================
+\section{Introducción}
+
+La priorización de requisitos permite establecer el orden
+de importancia de las necesidades identificadas durante
+el desarrollo de un sistema de software. Este proceso
+contribuye a determinar qué funcionalidades y atributos
+de calidad deben incorporarse en una primera versión,
+considerando las necesidades de las partes interesadas
+y los recursos disponibles.
+
+El presente trabajo aborda la propuesta de un Sistema
+de Gestión de Matrículas y Calificaciones, tomando como
+referencia la Unidad Educativa ``San Carlos''. Para ello,
+se plantea la aplicación de las técnicas MoSCoW, modelo
+Kano y votación ponderada, con el propósito de comparar
+sus resultados y establecer una priorización fundamentada
+en la participación de personas relacionadas con el
+dominio educativo.
+
+% ==========================================
+% 2. OBJETIVOS
+% ==========================================
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Priorizar los requisitos de un Sistema de Gestión de
+Matrículas y Calificaciones mediante la aplicación de
+MoSCoW, modelo Kano y votación ponderada, considerando
+las perspectivas de las partes interesadas del dominio
+educativo.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=*]
+
+    \item Identificar y redactar doce requisitos
+    funcionales y ocho requisitos de calidad cuantificados,
+    siguiendo los criterios de ISO/IEC/IEEE 29148:2018.
+
+    \item Clasificar los requisitos mediante MoSCoW,
+    considerando su importancia y esfuerzo estimado.
+
+    \item Aplicar el modelo Kano y la votación ponderada
+    con participantes reales relacionados con el dominio.
+
+    \item Comparar los resultados de las tres técnicas
+    y calcular la correlación de rangos de Spearman
+    entre MoSCoW y la votación ponderada.
+
+    \item Establecer una lista priorizada de requisitos
+    para la primera versión del sistema y justificar
+    las exclusiones.
+
+\end{itemize}
+
+% ==========================================
+% 3. CONTEXTUALIZACIÓN Y ALCANCE
+% ==========================================
+\section{Contextualización y alcance}
+
+\subsection{Contexto institucional}
+
+La Unidad Educativa ``San Carlos'' cuenta con una
+organización académica distribuida en dos jornadas.
+En la jornada matutina se encuentran los niveles de
+primero, segundo y tercero de Bachillerato, mientras
+que en la jornada vespertina se desarrollan las
+actividades correspondientes a octavo, noveno y décimo
+de Educación General Básica Superior.
+
+Esta distribución constituye una característica del
+contexto institucional que debe considerarse en la
+definición de los requisitos relacionados con la
+organización académica, las matrículas y las
+calificaciones.
+
+\begin{table}[H]
+\centering
+\caption{Distribución académica de la institución.}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|X|}
+\hline
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Jornada}} &
+\textcolor{white}{\textbf{Nivel educativo}} &
+\textcolor{white}{\textbf{Cursos}} \\ \hline
+
+\rowcolor{grisclaro}
+Matutina &
+Bachillerato &
+Primero, segundo y tercero \\ \hline
+
+Vespertina &
+Educación General Básica Superior &
+Octavo, noveno y décimo \\ \hline
+
+\end{tabularx}
+\end{table}
+
+\subsection{Alcance del sistema}
+
+El sistema propuesto estará orientado a la gestión
+de los procesos de matrícula y calificaciones de
+los estudiantes, considerando las jornadas y niveles
+educativos de la institución.
+
+De manera preliminar, se contemplan las siguientes
+funcionalidades:
+
+\begin{itemize}[leftmargin=*]
+
+    \item Gestión de usuarios, roles y permisos.
+    \item Registro y actualización de estudiantes.
+    \item Gestión de períodos académicos.
+    \item Organización de cursos, paralelos y jornadas.
+    \item Registro de matrículas.
+    \item Gestión de asignaturas.
+    \item Registro y corrección autorizada de calificaciones.
+    \item Consulta de información académica.
+    \item Generación de comprobantes y reportes.
+
+\end{itemize}
+
+El alcance no comprende procesos financieros,
+control de asistencia, administración de biblioteca
+ni gestión de personal.
+
+Las funcionalidades propuestas estarán sujetas a
+validación con las partes interesadas.
+
+\subsection{Partes interesadas}
+
+\begin{table}[H]
+\centering
+\caption{Partes interesadas propuestas.}
+\begin{tabularx}{\textwidth}{|p{1.7cm}|p{3cm}|X|}
+\hline
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Código}} &
+\textcolor{white}{\textbf{Actor}} &
+\textcolor{white}{\textbf{Responsabilidad propuesta}}
+\\ \hline
+
+\rowcolor{grisclaro}
+ACT-01 & Administrador &
+Gestionar usuarios, roles y permisos. \\ \hline
+
+ACT-02 & Secretaría &
+Gestionar la información estudiantil y las matrículas.
+\\ \hline
+
+\rowcolor{grisclaro}
+ACT-03 & Docente &
+Registrar y consultar calificaciones autorizadas.
+\\ \hline
+
+ACT-04 & Estudiante &
+Consultar su información académica. \\ \hline
+
+\rowcolor{grisclaro}
+ACT-05 & Representante &
+Consultar la información académica del estudiante
+a su cargo. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+% ==========================================
+% 4. FUNDAMENTACIÓN TEÓRICA
+% ==========================================
+
+% ==========================================
+% 5. CATÁLOGO DE REQUISITOS
+% ==========================================
+
+% ==========================================
+% 6. PRIORIZACIÓN MOSCOW
+% ==========================================
+
+% ==========================================
+% 7. MODELO KANO
+% ==========================================
+
+% ==========================================
+% 8. VOTACIÓN PONDERADA
+% ==========================================
+
+% ==========================================
+% 9. COMPARACIÓN Y CORRELACIÓN DE SPEARMAN
+% ==========================================
+
+% ==========================================
+% 10. PRIORIZACIÓN FINAL
+% ==========================================
+
+% ==========================================
+% 11. CONCLUSIONES
+% ==========================================
+
+% ==========================================
+% 12. DECLARACIÓN DE USO DE IA
+% ==========================================
+
+% ==========================================
+% REFERENCIAS BIBLIOGRÁFICAS
+% ==========================================
+
+\end{document}
