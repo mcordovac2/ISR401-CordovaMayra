@@ -363,6 +363,128 @@ a su cargo. \\ \hline
 % ==========================================
 % 4. FUNDAMENTACIÓN TEÓRICA
 % ==========================================
+\section{Fundamentación teórica}
+
+\subsection{Requisitos de software}
+
+La norma ISO/IEC/IEEE 29148:2018 establece
+directrices para la ingeniería de requisitos.
+Un requisito debe expresar una necesidad de
+forma clara, verificable y sin ambigüedades
+\cite{iso29148}.
+
+Los requisitos funcionales describen el
+comportamiento esperado del sistema, mientras
+que los requisitos de calidad establecen
+condiciones medibles sobre su funcionamiento.
+Para estos últimos se considera el modelo
+de calidad de producto definido en
+ISO/IEC 25010:2023 \cite{iso25010}.
+
+\subsection{Método MoSCoW}
+
+MoSCoW permite clasificar los requisitos en
+cuatro categorías según su importancia para
+una entrega:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Must have (M):} requisitos
+    indispensables para la versión.
+
+    \item \textbf{Should have (S):} requisitos
+    importantes que pueden aplazarse si existen
+    restricciones.
+
+    \item \textbf{Could have (C):} requisitos
+    deseables cuya ausencia tiene un impacto menor.
+
+    \item \textbf{Won't have (W):} requisitos
+    que no se incluirán en la versión considerada.
+\end{itemize}
+
+Para esta actividad, el esfuerzo acumulado de
+los requisitos Must no deberá superar el 60\,\%
+del esfuerzo total estimado.
+
+\subsection{Modelo Kano}
+
+El modelo Kano clasifica las características
+de un producto según su influencia en la
+satisfacción del usuario. Su aplicación utiliza
+una pregunta funcional y otra disfuncional
+para cada característica evaluada.
+
+Las categorías utilizadas son:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{M (Must-be):} característica básica.
+    \item \textbf{O (One-dimensional):} característica
+    proporcional al nivel de satisfacción.
+    \item \textbf{A (Attractive):} característica atractiva.
+    \item \textbf{I (Indifferent):} característica indiferente.
+    \item \textbf{R (Reverse):} característica inversa.
+    \item \textbf{Q (Questionable):} respuesta cuestionable.
+\end{itemize}
+
+La clasificación se obtiene mediante el cruce
+de las respuestas funcionales y disfuncionales
+de cada participante.
+
+\subsection{Votación ponderada}
+
+La votación ponderada permite establecer
+prioridades mediante la distribución de una
+cantidad limitada de puntos entre los requisitos.
+
+Cada participante dispondrá de 100 puntos para
+distribuir entre los 20 requisitos del sistema.
+La puntuación acumulada de cada requisito se
+calculará mediante:
+
+\begin{equation}
+    V_i = \sum_{j=1}^{m} p_{ij}
+\end{equation}
+
+Donde $V_i$ representa la puntuación total del
+requisito $i$, $p_{ij}$ corresponde a los puntos
+asignados por el participante $j$ y $m$ es el
+número de participantes.
+
+\subsection{Correlación de rangos de Spearman}
+
+El coeficiente de Spearman permite medir la
+asociación entre dos conjuntos de rangos.
+En este trabajo se utilizará para comparar
+la clasificación MoSCoW con el orden obtenido
+mediante la votación ponderada.
+
+Debido a que MoSCoW agrupa varios requisitos
+en una misma categoría, se asignarán rangos
+promedio a los empates. El coeficiente se
+calculará mediante la correlación de Pearson
+aplicada a los rangos:
+
+\begin{equation}
+r_s =
+\frac{
+\sum_{i=1}^{n}(R_i-\bar{R})(S_i-\bar{S})
+}{
+\sqrt{
+\sum_{i=1}^{n}(R_i-\bar{R})^2
+\sum_{i=1}^{n}(S_i-\bar{S})^2
+}
+}
+\end{equation}
+
+Donde $R_i$ y $S_i$ representan los rangos
+asignados al requisito $i$ mediante cada
+técnica y $n$ corresponde al número total
+de requisitos.
+
+El coeficiente toma valores entre $-1$ y $1$.
+Los valores positivos indican concordancia
+entre los órdenes, mientras que los negativos
+indican una asociación inversa.
 
 % ==========================================
 % 5. CATÁLOGO DE REQUISITOS
@@ -399,5 +521,9 @@ a su cargo. \\ \hline
 % ==========================================
 % REFERENCIAS BIBLIOGRÁFICAS
 % ==========================================
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}
 
 \end{document}
