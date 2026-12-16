@@ -1310,6 +1310,171 @@ generalizarse a otras instituciones educativas.
 % 10. PRIORIZACIÓN FINAL
 % ==========================================
 
+\section{Priorización final de los requisitos}
+
+\subsection{Criterios de selección}
+
+La priorización definitiva considera los resultados
+de MoSCoW, el modelo Kano y la votación ponderada,
+junto con el esfuerzo estimado y las dependencias
+entre los requisitos.
+
+Se mantienen los doce requisitos clasificados
+inicialmente como Must. Además, se propone incorporar
+RF-08 y RF-11 debido a su puntuación en la votación
+y su aporte a los procesos académicos.
+
+RF-08 cambia de Could a Should, considerando
+su clasificación unidimensional en Kano y
+los 19 puntos obtenidos en la votación.
+
+\subsection{Requisitos seleccionados}
+
+\begin{table}[H]
+\centering
+\caption{Lista priorizada para la primera versión del sistema.}
+\label{tab:priorizacion-final}
+
+\small
+
+\begin{tabularx}{\textwidth}{clXcc}
+\toprule
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Orden}} &
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Requisito}} &
+\textcolor{white}{\textbf{Cat.}} &
+\textcolor{white}{\textbf{Esf.}} \\
+
+\midrule
+
+\rowcolor{grisclaro}
+1 & RC-08 & Registro de modificaciones de calificaciones & M & 5 \\
+
+2 & RF-07 & Registro de matrículas & M & 5 \\
+
+\rowcolor{grisclaro}
+3 & RC-05 & Copias de seguridad & M & 3 \\
+
+4 & RF-05 & Configuración de períodos académicos & M & 3 \\
+
+\rowcolor{grisclaro}
+5 & RF-06 & Configuración de cursos y paralelos & M & 5 \\
+
+6 & RF-12 & Consulta de calificaciones & M & 3 \\
+
+\rowcolor{grisclaro}
+7 & RF-03 & Registro de estudiantes & M & 3 \\
+
+8 & RF-01 & Autenticación de usuarios & M & 3 \\
+
+\rowcolor{grisclaro}
+9 & RF-09 & Asignación de materias y paralelos & M & 3 \\
+
+10 & RF-02 & Gestión de roles y permisos & M & 5 \\
+
+\rowcolor{grisclaro}
+11 & RF-10 & Registro de calificaciones & M & 5 \\
+
+12 & RC-04 & Bloqueo por intentos fallidos & M & 3 \\
+
+\rowcolor{grisclaro}
+13 & RF-11 & Corrección de calificaciones & S & 5 \\
+
+14 & RF-08 & Comprobante de matrícula en PDF & S & 3 \\
+
+\midrule
+
+\multicolumn{4}{r}{\textbf{Esfuerzo total}} &
+\textbf{54} \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El orden presentado corresponde a la prioridad de
+los requisitos y no necesariamente a su secuencia
+de implementación. La autenticación, los permisos
+y la configuración académica deberán estar disponibles
+antes de ejecutar los procesos de matrícula y
+registro de calificaciones.
+
+Asimismo, el registro de modificaciones deberá
+implementarse junto con las funciones que permiten
+modificar las calificaciones.
+
+\subsection{Requisitos aplazados}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos reservados para versiones posteriores.}
+\label{tab:requisitos-aplazados}
+
+\small
+
+\begin{tabularx}{\textwidth}{lXc}
+\toprule
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Justificación del aplazamiento}} &
+\textcolor{white}{\textbf{Esf.}} \\
+
+\midrule
+
+\rowcolor{grisclaro}
+RF-04 & La actualización completa de datos estudiantiles
+se incorporará posteriormente. Deberá existir un
+procedimiento controlado para corregir errores. & 3 \\
+
+RC-01 & La validación del tiempo máximo de respuesta
+bajo la carga especificada requiere pruebas adicionales. & 5 \\
+
+\rowcolor{grisclaro}
+RC-02 & La capacidad para atender 100 sesiones
+simultáneas requiere pruebas de carga específicas. & 5 \\
+
+RC-03 & El objetivo de disponibilidad mensual del
+99,5\% requiere infraestructura y seguimiento continuo. & 8 \\
+
+\rowcolor{grisclaro}
+RC-06 & La garantía de recuperación en dos horas
+se evaluará posteriormente, manteniendo las
+copias de seguridad y un procedimiento de restauración. & 5 \\
+
+RC-07 & La validación cuantificada de usabilidad
+se realizará mediante pruebas con usuarios
+en una siguiente etapa. & 5 \\
+
+\midrule
+
+\multicolumn{2}{r}{\textbf{Esfuerzo total}} &
+\textbf{31} \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El aplazamiento de los atributos de calidad
+cuantificados no implica que se prescinda de
+condiciones básicas de rendimiento, disponibilidad,
+recuperación y usabilidad.
+
+\subsection{Verificación de la decisión final}
+
+Los requisitos seleccionados representan 54 de
+los 85 puntos de esfuerzo estimado. El esfuerzo
+de los requisitos Must se mantiene en 46 puntos,
+equivalentes al 54,12\% del esfuerzo total del
+catálogo, cumpliendo el límite establecido del 60\%.
+
+La lista propuesta constituye una decisión de
+priorización sustentada en los datos obtenidos,
+sujeta a una posterior validación por parte de
+los responsables de la institución educativa.
+
+
 % ==========================================
 % 11. CONCLUSIONES
 % ==========================================
