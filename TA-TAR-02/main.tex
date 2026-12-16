@@ -28,15 +28,15 @@
 % CONFIGURACIÓN DE PÁGINA
 % ==========================================
 \geometry{
-    top=1.85cm,
-    bottom=1.85cm,
+    top=1.70cm,
+    bottom=1.70cm,
     left=2.0cm,
     right=2.0cm
 }
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{1pt}
-\linespread{0.96}
+\linespread{0.94}
 \setlength{\headheight}{15pt}
 \renewcommand{\arraystretch}{1.02}
 \setlength{\tabcolsep}{4pt}
@@ -47,8 +47,8 @@
 \setlength{\intextsep}{4pt}
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\belowcaptionskip}{3pt}
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
 \setlength{\emergencystretch}{1em}
 \AtBeginDocument{%
     \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
@@ -379,18 +379,20 @@ a su cargo. \\ \hline
 \end{tabularx}
 \end{table}
 
+
 % ==========================================
 % 4. FUNDAMENTACIÓN TEÓRICA
 % ==========================================
+
 \section{Fundamentación teórica}
 
 \subsection{Requisitos de software}
 
 La norma ISO/IEC/IEEE 29148:2018 establece
 directrices para la ingeniería de requisitos.
-Un requisito debe expresar una necesidad de
-forma clara, verificable y sin ambigüedades
-\cite{iso29148}.
+Cada requisito debe expresar una necesidad de
+forma clara, verificable, necesaria y sin
+ambigüedades \cite{iso29148}.
 
 Los requisitos funcionales describen el
 comportamiento esperado del sistema, mientras
@@ -402,63 +404,77 @@ ISO/IEC 25010:2023 \cite{iso25010}.
 
 \subsection{Método MoSCoW}
 
-MoSCoW permite clasificar los requisitos en
-cuatro categorías según su importancia para
-una entrega:
+MoSCoW clasifica los requisitos según su
+importancia y la necesidad de incorporarlos
+en una entrega \cite{agileMoSCoW}:
 
 \begin{itemize}[leftmargin=*]
     \item \textbf{Must have (M):} requisitos
-    indispensables para la versión.
+    indispensables para que la versión sea viable.
 
     \item \textbf{Should have (S):} requisitos
-    importantes que pueden aplazarse si existen
-    restricciones.
+    importantes cuya ausencia admite una solución
+    temporal.
 
     \item \textbf{Could have (C):} requisitos
     deseables cuya ausencia tiene un impacto menor.
 
     \item \textbf{Won't have (W):} requisitos
-    que no se incluirán en la versión considerada.
+    excluidos de la versión considerada.
 \end{itemize}
 
-Para esta actividad, el esfuerzo acumulado de
-los requisitos Must no deberá superar el 60\,\%
-del esfuerzo total estimado.
+Se recomienda que los requisitos Must no superen
+el 60\,\% del esfuerzo estimado
+\cite{agileMoSCoW}, límite adoptado en esta actividad.
+En el SGMC, esta técnica prioriza la continuidad
+de los procesos académicos y administrativos.
 
 \subsection{Modelo Kano}
 
 El modelo Kano clasifica las características
 de un producto según su influencia en la
-satisfacción del usuario. Su aplicación utiliza
-una pregunta funcional y otra disfuncional
-para cada característica evaluada.
+satisfacción del usuario. Utiliza una pregunta
+funcional y otra disfuncional para evaluar
+la presencia y ausencia de cada característica
+\cite{shao2024}.
 
 Las categorías utilizadas son:
 
 \begin{itemize}[leftmargin=*]
-    \item \textbf{M (Must-be):} característica básica.
-    \item \textbf{O (One-dimensional):} característica
-    proporcional al nivel de satisfacción.
-    \item \textbf{A (Attractive):} característica atractiva.
-    \item \textbf{I (Indifferent):} característica indiferente.
-    \item \textbf{R (Reverse):} característica inversa.
-    \item \textbf{Q (Questionable):} respuesta cuestionable.
+    \item \textbf{M (Must-be):} su ausencia
+    genera insatisfacción.
+
+    \item \textbf{O (One-dimensional):} la
+    satisfacción aumenta con su cumplimiento.
+
+    \item \textbf{A (Attractive):} su presencia
+    genera satisfacción adicional.
+
+    \item \textbf{I (Indifferent):} su presencia
+    o ausencia tiene poca influencia.
+
+    \item \textbf{R (Reverse):} su presencia
+    puede generar insatisfacción.
+
+    \item \textbf{Q (Questionable):} combinación
+    de respuestas cuestionable.
 \end{itemize}
 
 La clasificación se obtiene mediante el cruce
-de las respuestas funcionales y disfuncionales
-de cada participante.
+de las respuestas funcionales y disfuncionales.
+A diferencia de MoSCoW, Kano permite identificar
+las expectativas de satisfacción de los usuarios.
 
 \subsection{Votación ponderada}
 
-La votación ponderada permite establecer
-prioridades mediante la distribución de una
-cantidad limitada de puntos entre los requisitos.
+La técnica de los 100 puntos permite priorizar
+requisitos mediante la distribución de una
+cantidad limitada de unidades entre las
+alternativas \cite{ireb2024}.
 
-Cada participante dispondrá de 100 puntos para
+Cada participante dispone de 100 puntos para
 distribuir entre los 20 requisitos del sistema.
-La puntuación acumulada de cada requisito se
-calculará mediante:
+La puntuación acumulada se calcula mediante:
 
 \begin{equation}
     V_i = \sum_{j=1}^{m} p_{ij}
@@ -469,41 +485,27 @@ requisito $i$, $p_{ij}$ corresponde a los puntos
 asignados por el participante $j$ y $m$ es el
 número de participantes.
 
+Esta técnica refleja la importancia relativa
+que los participantes atribuyen a cada requisito,
+sin considerar directamente su esfuerzo técnico.
+
 \subsection{Correlación de rangos de Spearman}
 
-El coeficiente de Spearman permite medir la
-asociación entre dos conjuntos de rangos.
-En este trabajo se utilizará para comparar
-la clasificación MoSCoW con el orden obtenido
-mediante la votación ponderada.
-
-Debido a que MoSCoW agrupa varios requisitos
-en una misma categoría, se asignarán rangos
-promedio a los empates. El coeficiente se
-calculará mediante la correlación de Pearson
-aplicada a los rangos:
-
-\begin{equation}
-r_s =
-\frac{
-\sum_{i=1}^{n}(R_i-\bar{R})(S_i-\bar{S})
-}{
-\sqrt{
-\sum_{i=1}^{n}(R_i-\bar{R})^2
-\sum_{i=1}^{n}(S_i-\bar{S})^2
-}
-}
-\end{equation}
-
-Donde $R_i$ y $S_i$ representan los rangos
-asignados al requisito $i$ mediante cada
-técnica y $n$ corresponde al número total
-de requisitos.
+El coeficiente de Spearman mide la asociación
+entre dos conjuntos de rangos. Cuando existen
+empates, se asignan rangos promedio y se aplica
+la correlación de Pearson sobre estos
+\cite{nistSpearman}.
 
 El coeficiente toma valores entre $-1$ y $1$.
-Los valores positivos indican concordancia
-entre los órdenes, mientras que los negativos
-indican una asociación inversa.
+Los valores positivos indican asociación directa,
+los negativos asociación inversa y los cercanos
+a cero indican una asociación monotónica débil.
+
+En este estudio se utiliza para comparar MoSCoW
+con la votación ponderada. Su cálculo se desarrolla
+en el apartado 9.3.
+
 
 % ==========================================
 % 5. CATÁLOGO DE REQUISITOS
@@ -1156,17 +1158,22 @@ y el modelo Kano.
 
 \subsection{Comparación de los resultados}
 
-La clasificación MoSCoW establece prioridades
-considerando las necesidades operativas y el esfuerzo,
-mientras que el modelo Kano analiza la satisfacción
+MoSCoW prioriza las necesidades operativas y
+el esfuerzo estimado; Kano considera la satisfacción
 de los usuarios y la votación ponderada refleja
 la importancia asignada por los participantes.
 
-Para comparar los resultados, se asignaron rangos
-promedio a los requisitos que compartieron una
-misma categoría MoSCoW o puntuación en la votación.
-El modelo Kano se presenta únicamente para las
-ocho características evaluadas.
+En MoSCoW y la votación se asignaron rangos
+promedio a los requisitos empatados. Para Kano
+se adoptó el orden M, O, A e I como criterio
+de comparación de este estudio.
+
+Las seis características unidimensionales
+comparten el rango 3,5; RC-01, de categoría
+atractiva, ocupa el rango 7 y RF-11, de categoría
+indiferente, ocupa el rango 8. Los doce requisitos
+no evaluados mediante Kano carecen de rango
+en esta técnica.
 
 \begin{table}[H]
 \centering
@@ -1226,31 +1233,38 @@ RC-08 & M & O & 189 & 6,5 & 1 \\
 
 \subsection{Coincidencias y discrepancias}
 
-Los requisitos RC-08, RF-07 y RC-05 presentan
-una coincidencia entre las tres técnicas. Fueron
-clasificados como Must en MoSCoW, unidimensionales
-en Kano y ocuparon las tres primeras posiciones
-en la votación ponderada.
+RC-08, RF-07 y RC-05 presentan coincidencias
+entre las tres técnicas: son requisitos Must,
+unidimensionales en Kano y ocupan las tres
+primeras posiciones en la votación.
 
-Una de las principales discrepancias corresponde
-a RF-08, relacionado con el comprobante de matrícula.
-Aunque inicialmente fue clasificado como Could,
-obtuvo la categoría unidimensional en Kano y
-19 puntos en la votación. Esto indica que su
-incorporación merece ser reconsiderada.
+RC-08 obtuvo 189 puntos, equivalentes al
+37,8\,\% de la votación. Al excluir cualquiera
+de las cinco votaciones válidas, conservaría
+al menos 141 puntos y mantendría el primer lugar.
+Por tanto, su prioridad no depende exclusivamente
+de un participante.
 
-Por otra parte, RF-10 y RC-04 fueron clasificados
-como Must, aunque recibieron solamente nueve puntos
-cada uno. Su baja puntuación no elimina su importancia
-operativa, debido a que permiten registrar las
-calificaciones y proteger el acceso al sistema,
-respectivamente.
+RF-08 fue clasificado inicialmente como Could,
+pero obtuvo cuatro respuestas unidimensionales
+en Kano y 19 puntos en la votación. Estos
+resultados respaldan su incorporación en
+la primera versión.
 
-RF-11 presentó una clasificación indiferente en
-Kano, pero obtuvo 19 puntos en la votación ponderada.
-Esta diferencia evidencia que la satisfacción
-percibida y la importancia asignada a un requisito
-no necesariamente coinciden.
+RF-10 y RC-04 recibieron nueve puntos cada uno.
+Sin embargo, mantienen su categoría Must por
+su importancia en el registro de calificaciones
+y la protección del acceso al sistema.
+
+RF-11 resultó indiferente en Kano, aunque
+recibió 19 puntos en la votación. Su incorporación
+se justifica por la necesidad de corregir errores
+académicos mediante un procedimiento controlado.
+
+Estas diferencias muestran que la satisfacción,
+la preferencia de los participantes y la necesidad
+operativa son criterios complementarios para
+establecer prioridades.
 
 \subsection{Correlación de rangos de Spearman}
 
@@ -1321,19 +1335,25 @@ generalizarse a otras instituciones educativas.
 
 \subsection{Criterios de selección}
 
-La priorización definitiva considera los resultados
-de MoSCoW, el modelo Kano y la votación ponderada,
-junto con el esfuerzo estimado y las dependencias
-entre los requisitos.
+La selección final integra los resultados de
+MoSCoW, Kano y la votación ponderada, junto
+con el esfuerzo y las dependencias funcionales.
 
-Se mantienen los doce requisitos clasificados
-inicialmente como Must. Además, se propone incorporar
-RF-08 y RF-11 debido a su puntuación en la votación
-y su aporte a los procesos académicos.
+Se mantienen los doce requisitos Must y se
+ordenan según la puntuación obtenida.
+En caso de empate, se considera la necesidad
+operativa y las dependencias entre requisitos.
 
-RF-08 cambia de Could a Should, considerando
-su clasificación unidimensional en Kano y
-los 19 puntos obtenidos en la votación.
+Se incorporan RF-11 y RF-08, ambos con 19 puntos.
+RF-11 tiene prioridad por su participación en
+la corrección controlada de calificaciones.
+RF-08 pasa de Could a Should debido a su
+clasificación unidimensional en Kano y su
+valoración en la votación.
+
+Los demás requisitos se aplazan considerando
+su esfuerzo, importancia relativa y necesidad
+en la primera versión.
 
 \subsection{Requisitos seleccionados}
 
@@ -1470,16 +1490,28 @@ recuperación y usabilidad.
 
 \subsection{Verificación de la decisión final}
 
-Los requisitos seleccionados representan 54 de
-los 85 puntos de esfuerzo estimado. El esfuerzo
-de los requisitos Must se mantiene en 46 puntos,
-equivalentes al 54,12\% del esfuerzo total del
-catálogo, cumpliendo el límite establecido del 60\%.
+Una primera alternativa consiste en implementar
+únicamente los doce requisitos Must, con un
+esfuerzo de 46 puntos. Sin embargo, quedarían
+fuera la corrección de calificaciones y la
+generación del comprobante de matrícula.
 
-La lista propuesta constituye una decisión de
-priorización sustentada en los datos obtenidos,
-sujeta a una posterior validación por parte de
-los responsables de la institución educativa.
+La alternativa seleccionada incorpora estos
+dos requisitos por ocho puntos adicionales,
+alcanzando 54 de los 85 puntos estimados
+(63,53\,\% del esfuerzo total).
+
+Implementar los veinte requisitos requeriría
+85 puntos. La selección de catorce requisitos
+permite aplazar 31 puntos de esfuerzo sin
+excluir los requisitos indispensables.
+
+El esfuerzo de los Must se mantiene en el
+54,12\,\% del catálogo completo, cumpliendo
+el límite establecido del 60\,\%.
+
+La propuesta queda sujeta a la validación
+de los responsables de la institución educativa.
 
 
 % ==========================================
@@ -1524,12 +1556,15 @@ de la institución educativa.
 % ==========================================
 \section{Declaración de uso de inteligencia artificial}
 
-Se utilizó ChatGPT (OpenAI, GPT-6.2) como apoyo en la corrección ortográfica, la resolución de errores y la optimización de páginas del documento.
+Se utilizó ChatGPT (OpenAI, GPT-6.2) como apoyo en la corrección ortográfica, la resolución de errores y la optimización de páginas del documento. Los resultados se verificaron mediante los commits registrados en GitHub.
 
 % ==========================================
 % REFERENCIAS BIBLIOGRÁFICAS
 % ==========================================
+\begingroup
+\small
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
+\endgroup
 
 \end{document}
