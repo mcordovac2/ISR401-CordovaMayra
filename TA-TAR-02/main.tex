@@ -1145,6 +1145,167 @@ y el modelo Kano.
 % 9. COMPARACIÓN Y CORRELACIÓN DE SPEARMAN
 % ==========================================
 
+\section{Comparación de las técnicas de priorización}
+
+\subsection{Comparación de los resultados}
+
+La clasificación MoSCoW establece prioridades
+considerando las necesidades operativas y el esfuerzo,
+mientras que el modelo Kano analiza la satisfacción
+de los usuarios y la votación ponderada refleja
+la importancia asignada por los participantes.
+
+Para comparar los resultados, se asignaron rangos
+promedio a los requisitos que compartieron una
+misma categoría MoSCoW o puntuación en la votación.
+El modelo Kano se presenta únicamente para las
+ocho características evaluadas.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de las tres técnicas de priorización.}
+\label{tab:comparacion-tecnicas}
+
+\small
+
+\begin{tabular}{lccrrr}
+\toprule
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{MoSCoW}} &
+\textcolor{white}{\textbf{Kano}} &
+\textcolor{white}{\textbf{Puntos}} &
+\textcolor{white}{\textbf{Rango M}} &
+\textcolor{white}{\textbf{Rango V}} \\
+
+\midrule
+
+\rowcolor{grisclaro}
+RF-01 & M & -- & 17 & 6,5 & 11,5 \\
+RF-02 & M & -- & 12 & 6,5 & 16,5 \\
+\rowcolor{grisclaro}
+RF-03 & M & -- & 18 & 6,5 & 9,5 \\
+RF-04 & S & -- & 18 & 15,5 & 9,5 \\
+\rowcolor{grisclaro}
+RF-05 & M & -- & 19 & 6,5 & 6 \\
+RF-06 & M & -- & 19 & 6,5 & 6 \\
+\rowcolor{grisclaro}
+RF-07 & M & O & 25 & 6,5 & 2 \\
+RF-08 & C & O & 19 & 19 & 6 \\
+\rowcolor{grisclaro}
+RF-09 & M & -- & 15 & 6,5 & 14,5 \\
+RF-10 & M & O & 9 & 6,5 & 19,5 \\
+\rowcolor{grisclaro}
+RF-11 & S & I & 19 & 15,5 & 6 \\
+RF-12 & M & O & 19 & 6,5 & 6 \\
+\rowcolor{grisclaro}
+RC-01 & S & A & 16 & 15,5 & 13 \\
+RC-02 & S & -- & 12 & 15,5 & 16,5 \\
+\rowcolor{grisclaro}
+RC-03 & W & -- & 15 & 20 & 14,5 \\
+RC-04 & M & -- & 9 & 6,5 & 19,5 \\
+\rowcolor{grisclaro}
+RC-05 & M & O & 23 & 6,5 & 3 \\
+RC-06 & S & -- & 17 & 15,5 & 11,5 \\
+\rowcolor{grisclaro}
+RC-07 & S & -- & 10 & 15,5 & 18 \\
+RC-08 & M & O & 189 & 6,5 & 1 \\
+
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\subsection{Coincidencias y discrepancias}
+
+Los requisitos RC-08, RF-07 y RC-05 presentan
+una coincidencia entre las tres técnicas. Fueron
+clasificados como Must en MoSCoW, unidimensionales
+en Kano y ocuparon las tres primeras posiciones
+en la votación ponderada.
+
+Una de las principales discrepancias corresponde
+a RF-08, relacionado con el comprobante de matrícula.
+Aunque inicialmente fue clasificado como Could,
+obtuvo la categoría unidimensional en Kano y
+19 puntos en la votación. Esto indica que su
+incorporación merece ser reconsiderada.
+
+Por otra parte, RF-10 y RC-04 fueron clasificados
+como Must, aunque recibieron solamente nueve puntos
+cada uno. Su baja puntuación no elimina su importancia
+operativa, debido a que permiten registrar las
+calificaciones y proteger el acceso al sistema,
+respectivamente.
+
+RF-11 presentó una clasificación indiferente en
+Kano, pero obtuvo 19 puntos en la votación ponderada.
+Esta diferencia evidencia que la satisfacción
+percibida y la importancia asignada a un requisito
+no necesariamente coinciden.
+
+\subsection{Correlación de rangos de Spearman}
+
+Para calcular la correlación entre MoSCoW y la
+votación ponderada se empleó el coeficiente de
+Pearson aplicado a los rangos promedio, debido
+a la existencia de empates.
+
+\begin{equation}
+\rho_s =
+\frac{
+\sum_{i=1}^{n}(R_i-\overline{R})(S_i-\overline{S})
+}{
+\sqrt{
+\sum_{i=1}^{n}(R_i-\overline{R})^2
+\sum_{i=1}^{n}(S_i-\overline{S})^2
+}
+}
+\end{equation}
+
+Donde $R_i$ representa el rango MoSCoW,
+$S_i$ el rango de la votación ponderada y
+$n=20$ corresponde al número de requisitos.
+
+Los promedios de ambos conjuntos de rangos son:
+
+\begin{equation}
+\overline{R}=\overline{S}=10{,}5
+\end{equation}
+
+Al sustituir los valores obtenidos:
+
+\begin{equation}
+\rho_s =
+\frac{101{,}25}
+{\sqrt{504{,}5 \times 652{,}5}}
+\end{equation}
+
+\begin{equation}
+\boxed{\rho_s \approx 0{,}1765}
+\end{equation}
+
+\subsection{Interpretación de la correlación}
+
+El coeficiente obtenido indica una asociación
+positiva débil entre la clasificación MoSCoW
+y la votación ponderada. Aunque existen requisitos
+que mantienen una prioridad elevada en ambas
+técnicas, también se identificaron diferencias
+en el orden resultante.
+
+Por esta razón, la selección de requisitos para
+la primera versión no debe depender exclusivamente
+de la cantidad de votos. También debe considerar
+las dependencias funcionales, la seguridad, el
+esfuerzo estimado y los resultados del modelo Kano.
+
+El coeficiente obtenido describe los resultados
+de este caso de estudio y no implica que puedan
+generalizarse a otras instituciones educativas.
+
+
 % ==========================================
 % 10. PRIORIZACIÓN FINAL
 % ==========================================
