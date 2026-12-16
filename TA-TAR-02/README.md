@@ -17,7 +17,7 @@
 
 ## Descripción
 
-El trabajo consiste en la priorización de requisitos de un Sistema de Gestión de Matrículas y Calificaciones para la Unidad Educativa San Carlos, mediante las técnicas MoSCoW, modelo Kano y votación ponderada.
+El trabajo consiste en la priorización de requisitos de un Sistema de Gestión de Matrículas y Calificaciones para la Unidad Educativa San Carlos mediante las técnicas MoSCoW, modelo Kano y votación ponderada. Los resultados se comparan mediante la correlación de rangos de Spearman para establecer una lista priorizada de requisitos para la primera versión del sistema.
 
 ## Estructura del directorio
 
@@ -59,7 +59,7 @@ El documento requiere una distribución de LaTeX, como TeX Live o MiKTeX, con lo
 
 - inputenc
 - fontenc
-- babel
+- babel (idioma español)
 - lmodern
 - microtype
 - geometry
@@ -108,7 +108,7 @@ La carpeta `datos/` contiene las respuestas originales de los cuestionarios y lo
 - Modelo Kano: cinco participantes y ocho características evaluadas.
 - Votación ponderada: once registros recibidos, cinco válidos y seis excluidos.
 - Total de puntos de las votaciones válidas: 500.
-- Correlación de Spearman: calculada mediante rangos promedio.
+- Correlación de Spearman: calculada mediante rangos promedio para el tratamiento de los empates.
 
 El archivo `evidencias/MANIFIESTO.md` registra los participantes mediante códigos, describe el tratamiento de los datos y contiene las huellas SHA-256 de los archivos.
 
@@ -122,7 +122,34 @@ Desde el directorio `TA-TAR-02/`, ejecutar:
 python datos/calcular_resultados.py
 ```
 
-El programa procesa las respuestas originales y regenera los archivos CSV correspondientes a Kano, votación ponderada y Spearman.
+El programa procesa las respuestas originales, valida las votaciones y regenera los archivos CSV correspondientes a Kano, votación ponderada y Spearman.
+
+## Resultados obtenidos
+
+| Indicador | Resultado |
+|---|---|
+| Total de requisitos | 20 |
+| Requisitos funcionales | 12 |
+| Requisitos de calidad | 8 |
+| Esfuerzo total estimado | 85 puntos |
+| Requisitos Must | 12 |
+| Esfuerzo de los requisitos Must | 46 puntos (54,12 %) |
+| Participantes en Kano | 5 |
+| Características evaluadas en Kano | 8 |
+| Características unidimensionales | 6 |
+| Características atractivas | 1 |
+| Características indiferentes | 1 |
+| Votaciones válidas | 5 |
+| Votaciones excluidas | 6 |
+| Puntos distribuidos | 500 |
+| Requisito con mayor puntuación | RC-08 (189 puntos) |
+| Correlación de Spearman | 0,1765 |
+| Requisitos seleccionados | 14 |
+| Requisitos aplazados | 6 |
+| Esfuerzo de la primera versión | 54 puntos (63,53 %) |
+| Esfuerzo aplazado | 31 puntos |
+| Referencias bibliográficas | 6 |
+| Extensión del informe | 10 páginas de contenido y portada |
 
 ## Estado de avance
 
@@ -134,11 +161,12 @@ El programa procesa las respuestas originales y regenera los archivos CSV corres
 - [x] Aplicación de la votación ponderada.
 - [x] Cálculos de Spearman.
 - [x] Registro de datos y evidencias.
-- [ ] Incorporación del análisis comparativo al informe.
-- [ ] Priorización definitiva.
-- [ ] Conclusiones.
-- [ ] Declaración de uso de inteligencia artificial.
-- [ ] Verificación final del documento.
+- [x] Análisis comparativo de las técnicas.
+- [x] Priorización definitiva.
+- [x] Conclusiones.
+- [x] Incorporación de la sección de declaración de uso de inteligencia artificial.
+- [x] Verificación de los cálculos reproducibles.
+- [x] Verificación final de compilación desde el repositorio.
 
 ## Informe
 
