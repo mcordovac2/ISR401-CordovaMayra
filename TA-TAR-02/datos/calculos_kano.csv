@@ -1,0 +1,9 @@
+caracteristica,requisito,P-01,P-02,P-03,P-04,P-05,M,O,A,I,R,Q,categoria_final
+K-01,RF-07,I,O,O,A,A,0,2,2,1,0,0,O
+K-02,RF-08,O,O,O,O,M,1,4,0,0,0,0,O
+K-03,RF-10,M,O,O,A,A,1,2,2,0,0,0,O
+K-04,RF-11,I,Q,O,I,M,1,1,0,2,0,1,I
+K-05,RF-12,O,O,O,O,A,0,4,1,0,0,0,O
+K-06,RC-01,A,Q,O,A,I,0,1,2,1,0,1,A
+K-07,RC-05,O,O,O,A,I,0,3,1,1,0,0,O
+K-08,RC-08,O,O,O,O,I,0,4,0,1,0,0,O
