@@ -1,0 +1,400 @@
+\documentclass[10pt,a4paper]{article}
+
+% ------------------------------------------------
+% PAQUETES
+% ------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{array,tabularx,booktabs}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------
+% COLORES
+% ------------------------------------------------
+\definecolor{petroleo}{HTML}{153B46}
+\definecolor{terracota}{HTML}{B57552}
+\definecolor{gris}{HTML}{52616B}
+\definecolor{fondo}{HTML}{F1F5F6}
+\definecolor{rojosuave}{HTML}{A44848}
+\definecolor{ambar}{HTML}{95651D}
+
+% ------------------------------------------------
+% CONFIGURACIÓN
+% ------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\arraystretch}{1.13}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{petroleo} ISR-401 | GA-TL-04}
+\fancyhead[R]{\small\color{gris} UTEQ}
+\fancyfoot[L]{\footnotesize\color{gris} Ingeniería de Requerimientos}
+\fancyfoot[R]{\footnotesize\color{petroleo} Página \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\titleformat{\section}
+{\large\bfseries\color{petroleo}}
+{\thesection.}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\newcommand{\parcial}{\textcolor{ambar}{\textbf{Parcial}}}
+\newcommand{\faltante}{\textcolor{rojosuave}{\textbf{Faltante}}}
+
+\begin{document}
+
+% ------------------------------------------------
+% ENCABEZADO
+% ------------------------------------------------
+\begin{center}
+
+{\small\bfseries Universidad Técnica Estatal de Quevedo}
+
+{\small Facultad de Ciencias de la Computación\\
+Carrera de Ingeniería de Software}
+
+\vspace{6pt}
+
+{\color{terracota}\rule{0.18\linewidth}{1.5pt}}
+
+\vspace{4pt}
+
+{\LARGE\bfseries\color{petroleo} GA-TL-04 — FORM}
+
+\vspace{3pt}
+
+{\large\bfseries Taller: atributos y estructura del ERS\\
+según IEEE 29148}
+
+\vspace{4pt}
+
+{\small Caso de estudio: Agroinsumos La Guaba (SIGUABA)}
+
+\end{center}
+
+\noindent
+\colorbox{fondo}{
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.1cm}Y L{2.2cm}Y@{}}
+\textbf{Estudiante:} & Córdova Carreño Mayra Lucila &
+\textbf{Curso:} & 4to Software ``A'' \\
+
+\textbf{Asignatura:} & Ingeniería de Requerimientos &
+\textbf{Modalidad:} & Individual \\
+
+\textbf{Docente:} & Dr. Gleiston Guerrero &
+\textbf{Fecha límite:} & 02/01/2027 \\
+\end{tabularx}
+\end{minipage}
+}
+
+% ------------------------------------------------
+% 1. ESTRUCTURA DEL ERS
+% ------------------------------------------------
+\section{Análisis de la estructura del ERS}
+
+Se analiza el borrador del sistema SIGUABA, presentado
+en la sección 8 del caso de estudio [1], tomando como
+referencia la estructura orientativa del ERS establecida
+en IEEE 29148:2018 [2].
+
+\small
+
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}L{1.6cm}Y@{}}
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Sección}} &
+\textcolor{white}{\textbf{Estado}} &
+\textcolor{white}{\textbf{Observación}} \\
+
+Introducción & \parcial &
+Contiene propósito, alcance y usuarios. Faltan definiciones,
+limitaciones y características detalladas. \\
+
+\rowcolor{fondo}
+Referencias & \faltante &
+No presenta documentos de referencia. \\
+
+Requisitos funcionales & \parcial &
+Los requisitos P-01 a P-10 carecen de atributos completos. \\
+
+\rowcolor{fondo}
+Rendimiento y usabilidad & \parcial &
+P-02 y P-11 no establecen métricas verificables. \\
+
+Interfaces y restricciones & \parcial &
+P-13 y P-14 no detallan las interfaces ni justifican
+las restricciones técnicas. \\
+
+\rowcolor{fondo}
+Datos y calidad & \parcial &
+Faltan especificaciones de datos, seguridad y confiabilidad. \\
+
+Información de apoyo & \faltante &
+No incorpora las reglas del negocio, registros e incidentes. \\
+
+\rowcolor{fondo}
+Verificación & \faltante &
+No contiene criterios de aceptación. \\
+
+Apéndices & \faltante &
+No incluye supuestos, dependencias ni abreviaturas. \\
+
+\bottomrule
+\end{tabularx}
+
+% ------------------------------------------------
+% 2. REQUISITOS FUNCIONALES
+% ------------------------------------------------
+\section{Especificación de requisitos funcionales}
+
+\begin{tabularx}{\linewidth}{@{}L{2.7cm}Y Y@{}}
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Atributo}} &
+\textcolor{white}{\textbf{RF-01}} &
+\textcolor{white}{\textbf{RF-02}} \\
+
+Identificador & RF-01 & RF-02 \\
+
+\rowcolor{fondo}
+Nombre &
+Alerta de existencia mínima. &
+Retiro de lotes de la venta. \\
+
+Descripción &
+El sistema deberá generar una alerta cuando la existencia
+por producto y local sea igual o inferior al mínimo
+configurado [umbral inclusivo por confirmar]. &
+El sistema deberá impedir la venta de lotes cuando falten
+30 días o menos para su vencimiento. \\
+
+\rowcolor{fondo}
+Actor &
+Asistente administrativa. &
+Vendedor. \\
+
+Entradas y salidas &
+Producto, local, existencia y mínimo; alerta de reposición. &
+Lote, fecha actual y vencimiento; bloqueo de venta. \\
+
+\rowcolor{fondo}
+Precondiciones y postcondiciones &
+Producto con mínimo configurado; alerta generada al cumplir
+el umbral. &
+Lote registrado; lote no vendible al cumplirse la condición. \\
+
+Prioridad &
+[Alta, propuesta por confirmar]. &
+[Alta, propuesta por confirmar]. \\
+
+\rowcolor{fondo}
+Criterio de verificación &
+Con mínimo de 40 sacos, comprobar alerta con 39,
+ausencia con 41 y verificar 40 tras confirmar el umbral. &
+Probar lotes con 31, 30 y 0 días restantes.
+Por esta regla solo podrá venderse el primero. \\
+
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+
+\textbf{Fuentes:}
+RF-01: P-05, R1 y testimonio de Nube.
+RF-02: P-06 y R4 [1].
+
+\textbf{Consulta:}
+¿La alerta se activa al alcanzar el mínimo o únicamente
+cuando la existencia es inferior?
+
+\newpage
+
+% ------------------------------------------------
+% RF-03
+% ------------------------------------------------
+
+{\large\bfseries\color{petroleo}
+2. Especificación de requisitos funcionales (continuación)}
+
+\vspace{4pt}
+
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}Y@{}}
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Atributo}} &
+\textcolor{white}{\textbf{RF-03}} \\
+
+Identificador & RF-03 \\
+
+\rowcolor{fondo}
+Nombre & Registro y control de traslados. \\
+
+Descripción &
+SIGUABA deberá descontar las unidades del local de origen
+al confirmar la recogida, impedir su venta durante el
+traslado y acreditar al destino únicamente las unidades
+recibidas y contadas. \\
+
+\rowcolor{fondo}
+Actor &
+Bodeguero y receptor del local de destino. \\
+
+Entradas y salidas &
+Producto, local de origen, local de destino, cantidades
+enviadas y recibidas; existencias y estado del traslado. \\
+
+\rowcolor{fondo}
+Precondiciones y postcondiciones &
+Existencia suficiente en origen; traslado registrado
+y [tratamiento de diferencias por confirmar]. \\
+
+Prioridad &
+[Alta, propuesta por confirmar]. \\
+
+\rowcolor{fondo}
+Criterio de verificación &
+Enviar 30 unidades y recibir 27. Verificar el descuento
+de 30 unidades del origen, la imposibilidad de venderlas
+durante el traslado y la acreditación de únicamente
+27 unidades al destino. \\
+
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+
+\textbf{Fuente:}
+P-07, R5 e incidente de traslado incompleto,
+sección 7 [1].
+
+\textbf{Consulta:}
+¿Quién confirma la recogida, resuelve las diferencias
+y aprueba las prioridades de los requisitos?
+
+% ------------------------------------------------
+% 3. REQUISITOS NO FUNCIONALES
+% ------------------------------------------------
+\section{Requisitos no funcionales}
+
+Los requisitos se clasifican mediante las características
+de calidad de ISO/IEC 25010:2023 [3].
+
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}Y Y@{}}
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{Característica}} &
+\textcolor{white}{\textbf{Métrica}} &
+\textcolor{white}{\textbf{Verificación}} \\
+
+\textbf{RNF-01}\newline
+Eficiencia de desempeño &
+El tiempo de registro de una venta en SIGUABA
+no deberá superar el tiempo empleado en el cuaderno.
+
+$\dfrac{T_{\mathrm{sistema}}}
+{T_{\mathrm{cuaderno}}}\leq 1$ &
+Cronometrar el registro de ventas equivalentes
+en ambos medios bajo las mismas condiciones.
+[cantidad de pruebas y carga por confirmar]. \\
+
+\rowcolor{fondo}
+\textbf{RNF-02}\newline
+Seguridad: confidencialidad &
+Cero revelaciones de costos a usuarios con el perfil
+de vendedor. &
+Ingresar con una cuenta de vendedor y comprobar
+que las consultas y reportes no revelen los costos
+de los productos. \\
+
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+
+\textbf{Fuentes:}
+Testimonios de Kerly y Elvia, sección 4 [1].
+
+\textbf{Consulta:}
+¿Cuántas ventas se utilizarán en las pruebas y qué
+perfiles estarán autorizados para consultar los costos?
+
+\textbf{Conflicto identificado:}
+La regla R6 exige autorización para ajustes superiores
+a USD 50, pero los vendedores no pueden visualizar
+los costos. Se propone que SIGUABA compruebe dicho
+límite internamente sin revelar el costo al vendedor.
+La propuesta queda pendiente de aprobación.
+
+% ------------------------------------------------
+% 4. EARS
+% ------------------------------------------------
+\section{Redacción mediante sintaxis EARS}
+
+\begin{tabularx}{\linewidth}{@{}L{1.3cm}L{2.9cm}Y@{}}
+
+\rowcolor{petroleo}
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Patrón [4]}} &
+\textcolor{white}{\textbf{Requisito}} \\
+
+RF-02 &
+Dirigido por estado &
+\textbf{Mientras} falten 30 días o menos para el
+vencimiento de un lote, SIGUABA deberá impedir su venta. \\
+
+\rowcolor{fondo}
+RF-03 &
+Dirigido por evento (recepción) &
+\textbf{Cuando} se confirme la recepción y conteo de un
+traslado, SIGUABA deberá acreditar al destino únicamente
+las unidades recibidas. \\
+
+\bottomrule
+\end{tabularx}
+
+% ------------------------------------------------
+% REFERENCIAS
+% ------------------------------------------------
+\section*{Referencias}
+
+\footnotesize
+
+[1] G. Guerrero Ulloa,
+\textit{Sistema de gestión de inventarios de Agroinsumos
+La Guaba}, UTEQ, caso de estudio GA-TL-04, 2026.
+
+[2] ISO/IEC/IEEE 29148:2018,
+\textit{Systems and software engineering -- Life cycle
+processes -- Requirements engineering}, 2018, fig. 8.
+
+[3] ISO/IEC 25010:2023,
+\textit{Systems and software engineering -- Systems and
+software Quality Requirements and Evaluation (SQuaRE) --
+Product quality model}, 2023.
+
+[4] A. Mavin, \textit{Easy Approach to Requirements Syntax}.
+Disponible en: \url{https://alistairmavin.com/ears/}.
+
+% ------------------------------------------------
+% DECLARACIÓN
+% ------------------------------------------------
+\section*{Declaración de uso de inteligencia artificial}
+
+
+
+\end{document}
