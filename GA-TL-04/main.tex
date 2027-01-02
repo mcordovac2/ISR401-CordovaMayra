@@ -364,8 +364,9 @@ evalúe automáticamente el límite monetario sin revelar
 el costo del producto. La propuesta requiere aprobación.
 
 
+
 % ------------------------------------------------
-% 4. EARS
+% 4. SINTAXIS EARS
 % ------------------------------------------------
 \section{Redacción mediante sintaxis EARS}
 
@@ -376,20 +377,28 @@ el costo del producto. La propuesta requiere aprobación.
 \textcolor{white}{\textbf{Patrón [4]}} &
 \textcolor{white}{\textbf{Requisito}} \\
 
+RF-01 &
+Dirigido por evento &
+\textbf{Cuando} la existencia de un producto por local
+alcance o descienda por debajo del mínimo configurado,
+SIGUABA deberá generar una alerta de reposición
+[umbral inclusivo por confirmar]. \\
+
+\rowcolor{fondo}
 RF-02 &
 Dirigido por estado &
 \textbf{Mientras} falten 30 días o menos para el
 vencimiento de un lote, SIGUABA deberá impedir su venta. \\
 
-\rowcolor{fondo}
 RF-03 &
 Dirigido por evento (recepción) &
 \textbf{Cuando} se confirme la recepción y conteo de un
-traslado, SIGUABA deberá acreditar al destino únicamente
-las unidades recibidas. \\
+traslado, SIGUABA deberá acreditar al local de destino
+únicamente las unidades recibidas. \\
 
 \bottomrule
 \end{tabularx}
+
 
 % ------------------------------------------------
 % REFERENCIAS
