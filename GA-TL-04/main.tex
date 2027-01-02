@@ -197,32 +197,15 @@ No documenta supuestos, dependencias ni abreviaturas. \\
 
 Identificador & RF-01 & RF-02 \\
 
-\rowcolor{fondo}
-Nombre &
-Alerta de existencia mínima. &
-Retiro de lotes de la venta. \\
-
-Descripción &
-El sistema deberá generar una alerta cuando la existencia
-por producto y local sea igual o inferior al mínimo
-configurado [umbral inclusivo por confirmar]. &
-El sistema deberá impedir la venta de lotes cuando falten
-30 días o menos para su vencimiento. \\
-
-\rowcolor{fondo}
-Actor &
-Asistente administrativa. &
-Vendedor. \\
-
-Entradas y salidas &
-Producto, local, existencia y mínimo; alerta de reposición. &
-Lote, fecha actual y vencimiento; bloqueo de venta. \\
 
 \rowcolor{fondo}
 Precondiciones y postcondiciones &
-Producto con mínimo configurado; alerta generada al cumplir
+\textbf{Pre:} producto y mínimo registrados por local.
+\textbf{Post:} alerta de reposición generada al cumplir
 el umbral. &
-Lote registrado; lote no vendible al cumplirse la condición. \\
+\textbf{Pre:} lote registrado con fecha de vencimiento.
+\textbf{Post:} lote excluido de las ventas cuando falten
+30 días o menos. \\
 
 Prioridad &
 [Alta, propuesta por confirmar]. &
@@ -230,10 +213,13 @@ Prioridad &
 
 \rowcolor{fondo}
 Criterio de verificación &
-Con mínimo de 40 sacos, comprobar alerta con 39,
-ausencia con 41 y verificar 40 tras confirmar el umbral. &
-Probar lotes con 31, 30 y 0 días restantes.
-Por esta regla solo podrá venderse el primero. \\
+Configurar un mínimo de 40 sacos de úrea.
+Comprobar alerta con 39 unidades y ausencia con 41.
+Evaluar 40 según el umbral acordado. &
+Probar lotes disponibles con 31, 30 y 0 días restantes,
+manteniendo las demás condiciones de venta válidas.
+Verificar el bloqueo de los dos últimos. \\
+
 
 \bottomrule
 \end{tabularx}
@@ -280,13 +266,17 @@ recibidas y contadas. \\
 Actor &
 Bodeguero y receptor del local de destino. \\
 
+
 Entradas y salidas &
-Producto, local de origen, local de destino, cantidades
-enviadas y recibidas; existencias y estado del traslado. \\
+Producto, lote cuando corresponda, origen, destino,
+cantidad enviada y cantidad recibida; registro del traslado
+y existencias actualizadas. \\
 
 \rowcolor{fondo}
 Precondiciones y postcondiciones &
-Existencia suficiente en origen; traslado registrado
+\textbf{Pre:} producto registrado y existencia suficiente
+en origen.
+\textbf{Post:} unidades recibidas acreditadas al destino
 y [tratamiento de diferencias por confirmar]. \\
 
 Prioridad &
@@ -294,10 +284,11 @@ Prioridad &
 
 \rowcolor{fondo}
 Criterio de verificación &
-Enviar 30 unidades y recibir 27. Verificar el descuento
-de 30 unidades del origen, la imposibilidad de venderlas
-durante el traslado y la acreditación de únicamente
-27 unidades al destino. \\
+Registrar el envío de 30 unidades y comprobar su descuento
+del origen. Verificar que ninguna pueda venderse durante
+el tránsito. Al confirmar la recepción de 27 unidades,
+comprobar que solo estas se acrediten al destino. \\
+
 
 \bottomrule
 \end{tabularx}
