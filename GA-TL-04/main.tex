@@ -103,59 +103,85 @@ según IEEE 29148}
 \end{minipage}
 }
 
+
 % ------------------------------------------------
 % 1. ESTRUCTURA DEL ERS
 % ------------------------------------------------
 \section{Análisis de la estructura del ERS}
 
-Se analiza el borrador del sistema SIGUABA, presentado
-en la sección 8 del caso de estudio [1], tomando como
-referencia la estructura orientativa del ERS establecida
-en IEEE 29148:2018 [2].
+Se contrasta el borrador SIGUABA, presentado en la sección
+8 del caso de estudio [1], con la estructura orientativa
+del ERS de ISO/IEC/IEEE 29148:2018 [2].
 
 \small
 
 \begin{tabularx}{\linewidth}{@{}L{3.4cm}L{1.6cm}Y@{}}
+
 \rowcolor{petroleo}
 \textcolor{white}{\textbf{Sección}} &
 \textcolor{white}{\textbf{Estado}} &
 \textcolor{white}{\textbf{Observación}} \\
 
-Introducción & \parcial &
-Contiene propósito, alcance y usuarios. Faltan definiciones,
-limitaciones y características detalladas. \\
+Propósito y alcance &
+\textcolor{petroleo}{\textbf{Presente}} &
+Los apartados 1 y 2 establecen el objetivo del documento
+y los límites del sistema. \\
 
 \rowcolor{fondo}
+Descripción del producto & \parcial &
+Identifica las funciones generales, pero no detalla
+su relación con otros sistemas. \\
+
+Características de usuarios & \parcial &
+Identifica los usuarios, pero no sus características
+ni necesidades particulares. \\
+
+\rowcolor{fondo}
+Definiciones & \faltante &
+No aclara términos ambiguos como ``cuadrar'',
+``merma'' y ``el más viejo''. \\
+
 Referencias & \faltante &
-No presenta documentos de referencia. \\
-
-Requisitos funcionales & \parcial &
-Los requisitos P-01 a P-10 carecen de atributos completos. \\
+No identifica documentos de referencia. \\
 
 \rowcolor{fondo}
+Requisitos funcionales & \parcial &
+P-01 a P-10 carecen de atributos completos. \\
+
 Rendimiento y usabilidad & \parcial &
 P-02 y P-11 no establecen métricas verificables. \\
 
+\rowcolor{fondo}
 Interfaces y restricciones & \parcial &
-P-13 y P-14 no detallan las interfaces ni justifican
-las restricciones técnicas. \\
+P-13 y P-14 requieren mayor especificación
+y validación técnica. \\
+
+Requisitos lógicos de datos & \faltante &
+P-01 no especifica los datos requeridos ni
+sus relaciones. \\
 
 \rowcolor{fondo}
-Datos y calidad & \parcial &
-Faltan especificaciones de datos, seguridad y confiabilidad. \\
+Atributos de calidad & \parcial &
+P-12 menciona continuidad operativa, sin criterios
+medibles de confiabilidad y recuperación. \\
 
 Información de apoyo & \faltante &
-No incorpora las reglas del negocio, registros e incidentes. \\
+No incorpora las reglas del negocio ni los incidentes. \\
 
 \rowcolor{fondo}
 Verificación & \faltante &
-No contiene criterios de aceptación. \\
+No establece criterios de aceptación. \\
 
 Apéndices & \faltante &
-No incluye supuestos, dependencias ni abreviaturas. \\
+No documenta supuestos, dependencias ni abreviaturas. \\
 
 \bottomrule
 \end{tabularx}
+
+% ------------------------------------------------
+% FIN DEL ANÁLISIS DEL ERS
+% ------------------------------------------------
+
 
 % ------------------------------------------------
 % 2. REQUISITOS FUNCIONALES
