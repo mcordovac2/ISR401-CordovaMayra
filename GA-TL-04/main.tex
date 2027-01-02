@@ -303,20 +303,21 @@ sección 7 [1].
 ¿Quién confirma la recogida, resuelve las diferencias
 y aprueba las prioridades de los requisitos?
 
+
 % ------------------------------------------------
 % 3. REQUISITOS NO FUNCIONALES
 % ------------------------------------------------
 \section{Requisitos no funcionales}
 
-Los requisitos se clasifican mediante las características
-de calidad de ISO/IEC 25010:2023 [3].
+Los requisitos se clasifican y cuantifican mediante
+las características de calidad de ISO/IEC 25010:2023 [3].
 
 \begin{tabularx}{\linewidth}{@{}L{2.9cm}Y Y@{}}
 
 \rowcolor{petroleo}
 \textcolor{white}{\textbf{Característica}} &
 \textcolor{white}{\textbf{Métrica}} &
-\textcolor{white}{\textbf{Verificación}} \\
+\textcolor{white}{\textbf{Criterio de verificación}} \\
 
 \textbf{RNF-01}\newline
 Eficiencia de desempeño &
@@ -324,19 +325,24 @@ El tiempo de registro de una venta en SIGUABA
 no deberá superar el tiempo empleado en el cuaderno.
 
 $\dfrac{T_{\mathrm{sistema}}}
-{T_{\mathrm{cuaderno}}}\leq 1$ &
-Cronometrar el registro de ventas equivalentes
-en ambos medios bajo las mismas condiciones.
-[cantidad de pruebas y carga por confirmar]. \\
+{T_{\mathrm{cuaderno}}}\leq 1$
+
+Unidad de medición: segundos. &
+Cronometrar ventas equivalentes desde el inicio
+hasta la finalización del registro, bajo condiciones
+comparables y considerando la demanda de la temporada
+de siembra. [Cantidad de pruebas por confirmar]. \\
 
 \rowcolor{fondo}
 \textbf{RNF-02}\newline
 Seguridad: confidencialidad &
-Cero revelaciones de costos a usuarios con el perfil
-de vendedor. &
-Ingresar con una cuenta de vendedor y comprobar
-que las consultas y reportes no revelen los costos
-de los productos. \\
+Número de revelaciones de costos a vendedores: 0.
+
+Unidad de medición: accesos que exponen información
+de costos. &
+Realizar pruebas con el perfil vendedor mediante
+consultas, reportes y operaciones de ajuste.
+El resultado esperado es cero exposiciones de costos. \\
 
 \bottomrule
 \end{tabularx}
@@ -346,16 +352,17 @@ de los productos. \\
 \textbf{Fuentes:}
 Testimonios de Kerly y Elvia, sección 4 [1].
 
-\textbf{Consulta:}
-¿Cuántas ventas se utilizarán en las pruebas y qué
-perfiles estarán autorizados para consultar los costos?
+\textbf{Consultas pendientes:}
+¿Cuántas ventas deben evaluarse?
+¿Qué perfiles estarán autorizados para consultar costos?
 
 \textbf{Conflicto identificado:}
 La regla R6 exige autorización para ajustes superiores
-a USD 50, pero los vendedores no pueden visualizar
-los costos. Se propone que SIGUABA compruebe dicho
-límite internamente sin revelar el costo al vendedor.
-La propuesta queda pendiente de aprobación.
+a 5 unidades o USD 50. Sin embargo, los vendedores
+no deben acceder a los costos. Se propone que SIGUABA
+evalúe automáticamente el límite monetario sin revelar
+el costo del producto. La propuesta requiere aprobación.
+
 
 % ------------------------------------------------
 % 4. EARS
